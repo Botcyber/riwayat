@@ -1,0 +1,302 @@
+/* ============ روايات — reading app ============ */
+(function(){
+'use strict';
+const CFG = window.RIWAYAT_CONFIG || {};            // {supabaseUrl, supabaseKey}
+const S = {
+  books: [], byId: {}, view: 'home', cat: 'الكل',
+  settings: load('rw_settings', {size: 20, theme: 'paper', serif: true, line: 1.95}),
+  progress: load('rw_progress', {}),   // id -> {p:0..1, ts}
+  marks: load('rw_marks', {}),         // id -> [{p, ts, text}]
+  shelf: load('rw_shelf', []),         // ids added to my library
+  user: null, profile: null, backend: false
+};
+const $ = s => document.querySelector(s);
+const view = $('#view');
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(k,d){ try{ const v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; }catch(e){ return d; } }
+function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+let toastT;
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,2200); }
+function nf(n){ return new Intl.NumberFormat('ar-EG').format(n||0); }
+
+/* ---------- covers: deterministic generative art ---------- */
+const PAL=[
+ ['#7B2D26','#F3E4D0','#E8B87A'],['#1F3A5F','#EAF0F6','#8FB3D9'],['#2F4B3F','#F1EDE2','#C9A227'],
+ ['#3A2E4F','#EFE7F5','#B79BD6'],['#6B3A1E','#F7EBDD','#D98E5A'],['#1C1C1C','#F2EEE6','#B9A06A'],
+ ['#5A1F2B','#F6E9E4','#C97B84'],['#123C46','#E6F1F2','#7FB8BF'],['#4A3B12','#F5EEDC','#D4B24C'],
+ ['#26264A','#ECECF7','#8C8CD6'],['#5C2C1E','#F4E7DC','#E0A17A'],['#20303C','#EDF1F3','#9FB6C4']
+];
+function hash(s){ let h=2166136261; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619);} return Math.abs(h); }
+function wrap(txt, max){ const w=txt.split(/\s+/), out=[]; let line=[]; let n=0;
+  for(const x of w){ if(n+x.length+1>max && line.length){ out.push(line.join(' ')); line=[x]; n=x.length; } else { line.push(x); n+=x.length+1; } }
+  if(line.length) out.push(line.join(' ')); return out; }
+function cover(b){
+  const h=hash(b.id), p=PAL[h%PAL.length], kind=h%6, W=300, H=440;
+  const rtl = b.l==='ar';
+  const title = b.t.replace(/\s*[;:].*$/,'').slice(0,70);
+  let maxc = rtl? 15 : 17, lines = wrap(title, maxc).slice(0,4), fs = 40;
+  // shrink until the longest line fits inside the cover width
+  for(let i=0;i<10;i++){
+    const est = Math.max(...lines.map(l=>l.length)) * fs * (rtl?0.47:0.52);
+    if(est <= 252) break;
+    fs -= 2;
+    if(fs < 24){ maxc = Math.max(8, maxc-1); lines = wrap(title, maxc).slice(0,4); fs = 34; }
+  }
+  if(lines.length>3) fs = Math.min(fs, 30);
+  else if(lines.length>2) fs = Math.min(fs, 34);
+  const fam = rtl? "Amiri,serif" : "Georgia,serif";
+  let art='';
+  if(kind===0) art=`<circle cx="150" cy="150" r="96" fill="none" stroke="${p[2]}" stroke-width="2" opacity=".55"/><circle cx="150" cy="150" r="66" fill="${p[2]}" opacity=".14"/>`;
+  if(kind===1) art=`<path d="M60 300 Q150 130 240 300" fill="none" stroke="${p[2]}" stroke-width="2.5" opacity=".6"/><path d="M85 300 Q150 175 215 300" fill="none" stroke="${p[2]}" stroke-width="1.5" opacity=".4"/>`;
+  if(kind===2) art=`<g opacity=".5" stroke="${p[2]}" stroke-width="1.6">${Array.from({length:7},(_,i)=>`<line x1="40" y1="${70+i*40}" x2="260" y2="${70+i*40}"/>`).join('')}</g>`;
+  if(kind===3) art=`<g opacity=".5">${Array.from({length:5},(_,i)=>`<rect x="${40+i*46}" y="${70+((i%2)*26)}" width="26" height="${150-((i%2)*30)}" rx="13" fill="${p[2]}" opacity=".25"/>`).join('')}</g>`;
+  if(kind===4) art=`<g opacity=".45" stroke="${p[2]}" stroke-width="2" fill="none"><rect x="52" y="60" width="196" height="180" rx="90"/><rect x="76" y="84" width="148" height="132" rx="66"/></g>`;
+  if(kind===5) art=`<g opacity=".55"><path d="M40 250 L110 150 L170 220 L230 120 L262 250 Z" fill="${p[2]}" opacity=".22"/><circle cx="222" cy="86" r="18" fill="${p[2]}" opacity=".4"/></g>`;
+  const blockH = lines.length*fs*1.16;
+  const topY = Math.max(120, 300 - blockH);
+  const tsp = lines.map((l,i)=>`<text stroke="none" x="150" y="${topY + i*fs*1.16}" font-family="${fam}" font-size="${fs}" font-weight="700" fill="${p[1]}" text-anchor="middle">${esc(l)}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+   <rect width="${W}" height="${H}" fill="${p[0]}"/>
+   <rect x="0" y="0" width="${W}" height="${H}" fill="url(#g${h%3})"/>
+   <defs><linearGradient id="g${h%3}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
+   ${art}
+   <rect x="14" y="14" width="${W-28}" height="${H-28}" fill="none" stroke="${p[1]}" stroke-opacity=".35" stroke-width="1.4" rx="4"/>
+   <g transform="translate(0,${lines.length>2?10:0})">${tsp}</g>
+   <line x1="90" y1="${330}" x2="210" y2="${330}" stroke="${p[2]}" stroke-width="1.6" opacity=".8"/>
+   <text stroke="none" x="150" y="${368}" font-family="${fam}" font-size="15" fill="${p[1]}" opacity=".82" text-anchor="middle">${esc((b.a||'').slice(0,28))}</text>
+   ${rtl?'':`<text x="150" y="${400}" font-family="Georgia,serif" font-size="10" letter-spacing="2.5" fill="${p[1]}" opacity=".45" text-anchor="middle">RIWAYAT</text>`}
+  </svg>`;
+}
+function coverOf(b){ return `<div class="cover">${cover(b)}</div>`; }
+function bookCard(b){ return `<div class="book" data-book="${esc(b.id)}">${coverOf(b)}<div class="bt" dir="auto">${esc(b.t)}</div><div class="ba" dir="auto">${esc(b.a||'')}</div></div>`; }
+
+/* ---------- data ---------- */
+async function boot(){ try{
+  try{ const r=await fetch('books.json'); const d=await r.json(); S.books=d.books||[]; }
+  catch(e){ S.books=[]; }
+  S.byId={}; S.books.forEach(b=>S.byId[b.id]=b);
+  if(CFG.supabaseUrl && window.RW_API) { S.backend=true; await RW_API.init(CFG); }
+  document.body.dataset.theme = S.settings.theme==='night'?'dark':'light';
+  route(location.hash.slice(1)||'home');
+  window.addEventListener('hashchange',()=>route(location.hash.slice(1)||'home'));
+  document.addEventListener('click',onClick);
+ }catch(e){ var v=document.getElementById('view'); if(v) v.textContent='BOOTERR '+e.message+' | '+e.stack.split('\n')[1]; }
+}
+
+/* ---------- helpers ---------- */
+function sorted(list, key){
+  const a=list.slice();
+  if(key==='new') a.sort((x,y)=>(y.y||'0').localeCompare(x.y||'0'));
+  else if(key==='read') a.sort((x,y)=>(S.progress[y.id]?1:0)-(S.progress[x.id]?1:0) || x.r-y.r);
+  else a.sort((x,y)=>x.r-y.r);
+  return a;
+}
+function norm(s){ return String(s||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase(); }
+function searchBooks(q){
+  const nq=norm(q).trim(); if(!nq) return [];
+  return S.books.filter(b=>norm(b.t+' '+b.a+' '+(b.c||[]).join(' ')).includes(nq)).slice(0,60);
+}
+function categories(){
+  const c={}; S.books.forEach(b=>(b.c||[]).forEach(x=>c[x]=(c[x]||0)+1));
+  return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,14).map(x=>x[0]);
+}
+function progressOf(id){ const p=S.progress[id]; return p?p.p:0; }
+function continueList(){ return Object.entries(S.progress).sort((a,b)=>b[1].ts-a[1].ts).map(([id])=>S.byId[id]).filter(Boolean).slice(0,10); }
+
+/* ---------- views ---------- */
+function renderHome(){
+  const cont=continueList(), trend=sorted(S.books,'top').slice(0,6), newest=sorted(S.books,'new').slice(0,6);
+  const cats=categories();
+  return `
+  ${cont.length?`<div class="hero"><div class="hero-card" data-book="${esc(cont[0].id)}">
+     ${coverOf(cont[0])}
+     <div style="flex:1;min-width:0">
+       <p>أكمل قراءتك</p><h3>${esc(cont[0].t)}</h3>
+       <div class="hero-progress"><i style="width:${Math.round(progressOf(cont[0].id)*100)}%"></i></div>
+       <div class="hero-cta">تابع من حيث توقفت ←</div>
+     </div></div></div>`:''}
+  <div class="sec"><div class="sec-head"><h2>الكتب الرائجة</h2><span class="more" data-go="trending">الكل</span></div></div>
+  <div class="shelf">${trend.map(bookCard).join('')}</div>
+  <div class="chips">${['الكل',...cats].map(c=>`<button class="chip ${c===S.cat?'is-on':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+  <div class="sec"><div class="sec-head"><h2>${S.cat==='الكل'?'مختارات لك':esc(S.cat)}</h2></div></div>
+  <div class="grid">${sorted(S.books.filter(b=>S.cat==='الكل'||(b.c||[]).includes(S.cat)),'top').slice(0,24).map(bookCard).join('')}</div>
+  <div class="sec"><div class="sec-head"><h2>أضيف حديثًا</h2><span class="more" data-go="new">الكل</span></div></div>
+  <div class="shelf">${newest.map(bookCard).join('')}</div>`;
+}
+function renderTrending(){
+  const books=sorted(S.books,'top').slice(0,40);
+  return `<div class="sec"><div class="sec-head"><h2>الرائج الآن</h2></div>
+   <p style="color:var(--ink3);font-size:13px;margin:0 0 14px">الأكثر قراءة هذا الأسبوع</p></div>
+   <div class="grid">${books.map(bookCard).join('')}</div>`;
+}
+function renderSearch(q){
+  const res=q? searchBooks(q):[];
+  return `<div class="searchbar">
+     <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+     <input id="q" placeholder="ابحث باسم الكتاب أو الكاتب" value="${esc(q||'')}" autocomplete="off">
+   </div>
+   ${!q?`<div class="sec"><div class="sec-head"><h2>تصفح بالتصنيف</h2></div></div>
+     <div class="chips">${categories().map(c=>`<button class="chip" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+     <div class="sec"><div class="sec-head"><h2>مؤلفون</h2></div></div>
+     <div class="chips">${[...new Set(S.books.map(b=>b.a).filter(Boolean))].slice(0,24).map(a=>`<button class="chip" data-author="${esc(a)}">${esc(a)}</button>`).join('')}</div>`
+   :`<div class="sec" style="color:var(--ink3);font-size:13px;margin:10px 0">${res.length? res.length+' نتيجة':'لا نتائج'}</div>
+     ${res.map(b=>`<div class="result-row" data-book="${esc(b.id)}">${coverOf(b)}<div style="min-width:0"><div class="rt">${esc(b.t)}</div><div class="ra">${esc(b.a||'')} • ${esc((b.c||[])[0]||'')}</div></div></div>`).join('')}`}`;
+}
+function renderBook(b){
+  const p=progressOf(b.id), marks=(S.marks[b.id]||[]);
+  return `<div class="sec" style="padding-top:14px">
+    <div style="display:flex;gap:16px">
+      <div style="width:120px;flex:0 0 auto">${coverOf(b)}</div>
+      <div style="flex:1;min-width:0">
+        <h1 style="font-size:19px;margin:2px 0 6px;line-height:1.45">${esc(b.t)}</h1>
+        <div style="color:var(--ink3);font-size:13px">${esc(b.a||'')}</div>
+        <div style="color:var(--ink3);font-size:12px;margin-top:8px">${esc((b.c||[]).join(' • '))}${b.y?' • '+esc(b.y):''}</div>
+        <div style="color:var(--ink3);font-size:12px;margin-top:4px">${b.w?nf(Math.round(b.w/1000))+' ألف كلمة':''}</div>
+      </div>
+    </div>
+    <p style="color:var(--ink2);font-size:14px;line-height:1.8;margin:18px 0 16px">${esc(b.d||('من كلاسيكيات '+(b.l==='ar'?'الأدب العربي':'الأدب العالمي')+'. نص كامل متاح للقراءة.') )}</p>
+    <button class="btn brand" data-read="${esc(b.id)}">${p?'أكمل القراءة':'ابدأ القراءة'}</button>
+    <div style="display:flex;gap:10px;margin-top:10px">
+      <button class="btn ghost" data-shelf="${esc(b.id)}">${S.shelf.includes(b.id)?'في مكتبتي ✓':'أضف لمكتبتي'}</button>
+    </div>
+    ${marks.length?`<div class="sec-head"><h2>إشاراتك</h2></div>${marks.map(m=>`<div class="result-row" data-read="${esc(b.id)}" data-pos="${m.p}"><div style="font-size:13px;color:var(--ink2)">${esc(m.text||'')}</div></div>`).join('')}`:''}
+  </div>`;
+}
+
+/* ---------- router ---------- */
+function route(r){
+  const [name,arg]=r.split('/');
+  S.view=name||'home';
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('is-on',t.dataset.tab===S.view));
+  if(name==='book' && S.byId[arg]) { view.innerHTML=renderBook(S.byId[arg]); return; }
+  if(name==='search'){ view.innerHTML=renderSearch(arg?decodeURIComponent(arg):''); const i=$('#q'); if(i){ i.focus(); i.oninput=()=>{ const q=i.value; const box=view; const res=q?searchBooks(q):[]; }; } return; }
+  if(name==='trending'){ view.innerHTML=renderTrending(); return; }
+  if(name==='new'){ view.innerHTML=`<div class="sec"><div class="sec-head"><h2>أضيف حديثًا</h2></div></div><div class="grid">${sorted(S.books,'new').slice(0,60).map(bookCard).join('')}</div>`; return; }
+  if(name==='me'){ view.innerHTML=renderMe(); return; }
+  view.innerHTML=renderHome();
+}
+function renderMe(){
+  if(!S.user) return `<div class="empty"><div style="font-size:15px;color:var(--ink2);margin-bottom:16px">سجّل بحساب جوجل عشان تحفظ مكتبتك وتشاركها</div>
+    <button class="btn brand" id="btnGoogle" style="max-width:280px;margin:0 auto">الدخول بحساب جوجل</button></div>`;
+  return `<div class="profile-head"><div class="avatar">${esc((S.user.name||'ر')[0])}</div>
+   <div class="pname">${esc(S.user.name)}</div><div class="puser">@${esc(S.user.username||'')}</div></div>
+   <div class="stats"><div class="stat"><b>${nf((S.user.uploads||0))}</b><span>كتب رفعتها</span></div>
+   <div class="stat"><b>${nf(S.user.views||0)}</b><span>مشاهدة</span></div>
+   <div class="stat"><b>${nf(S.user.reads||0)}</b><span>قراءة</span></div>
+   <div class="stat"><b>${nf(S.user.likes||0)}</b><span>إعجاب</span></div></div>
+   <div class="sec"><button class="btn" id="btnUpload">ارفع كتاب من جهازك</button></div>`;
+}
+
+/* ---------- interactions ---------- */
+function onClick(e){
+  const t=e.target.closest('[data-book],[data-read],[data-cat],[data-go],[data-shelf],[data-author],.tab,#btnSearch,#btnAccount,#btnGoogle,#btnUpload,#rBack,#rSettings,#rBookmark');
+  if(!t) return;
+  if(t.dataset.book){ location.hash='book/'+t.dataset.book; return; }
+  if(t.dataset.read){ openReader(t.dataset.read, t.dataset.pos); return; }
+  if(t.dataset.cat){ S.cat=t.dataset.cat; location.hash='home'; route('home'); return; }
+  if(t.dataset.author){ location.hash='search/'+encodeURIComponent(t.dataset.author); route('search/'+encodeURIComponent(t.dataset.author)); return; }
+  if(t.dataset.go){ location.hash=t.dataset.go; return; }
+  if(t.dataset.shelf){ const id=t.dataset.shelf; const i=S.shelf.indexOf(id); if(i<0)S.shelf.push(id); else S.shelf.splice(i,1); save('rw_shelf',S.shelf); route(location.hash.slice(1)||'home'); return; }
+  if(t.classList.contains('tab')){ location.hash=t.dataset.tab; return; }
+  if(t.id==='btnSearch'){ location.hash='search'; return; }
+  if(t.id==='btnAccount'){ location.hash='me'; return; }
+  if(t.id==='btnGoogle'){ if(window.RW_API&&S.backend) RW_API.signIn(); else toast('سجّل الدخول من نسخة الويب'); return; }
+  if(t.id==='rBack'){ closeReader(); return; }
+  if(t.id==='rSettings'){ openSettings(); return; }
+  if(t.id==='rBookmark'){ addMark(); return; }
+}
+
+/* ---------- reader ---------- */
+const R={ id:null, el:null, chapters:[], chars:0 };
+async function openReader(id, pos){
+  const b=S.byId[id]; if(!b) return;
+  R.id=id; $('#reader').hidden=false; document.body.style.overflow='hidden';
+  $('#rTitle').textContent=b.t;
+  $('#reader').dataset.rt=S.settings.theme;
+  const c=$('#rContent'); c.className='r-content loading'; c.textContent='جارٍ فتح الكتاب…';
+  const body=$('#rBody'); body.scrollTop=0;
+  try{
+    let text = await loadText(b);
+    const html = toHtml(text, b);
+    c.className='r-content'; c.innerHTML=html; c.dir = b.l==='ar'?'rtl':'ltr'; c.style.textAlign = b.l==='ar'?'justify':'left';
+    c.style.fontSize=S.settings.size+'px'; c.style.lineHeight=S.settings.line;
+    c.style.fontFamily=S.settings.serif?'var(--serif)':'var(--ui)';
+    const p = pos!=null? parseFloat(pos) : progressOf(id);
+    requestAnimationFrame(()=>{ body.scrollTop = p * (body.scrollHeight-body.clientHeight); updProgress(); });
+    body.onscroll=()=>{ updProgress(); };
+  }catch(err){ c.className='r-content'; c.innerHTML='<p style="text-align:center;color:var(--ink3)">تعذّر فتح الملف. تأكد من الاتصال بالإنترنت.</p>'; }
+}
+async function loadText(b){
+  const res=await fetch(b.f);
+  if(!res.ok) throw new Error('http '+res.status);
+  if(b.f.endsWith('.gz')){
+    if(!window.DecompressionStream) throw new Error('no decompressor');
+    const ds=new DecompressionStream('gzip');
+    const stream=res.body.pipeThrough(ds);
+    return await new Response(stream).text();
+  }
+  return await res.text();
+}
+function cleanHeading(t){
+  return t.replace(/[\[\]{}<>|]/g,' ').replace(/\s*[.,;:]+\s*$/,'').replace(/\s+/g,' ').trim();
+}
+function toHtml(text,b){
+  const rtl=b.l==='ar';
+  let blocks=text.split(/\n{2,}/).map(s=>s.trim()).filter(Boolean);
+  // skip Project Gutenberg front matter: start at the first chapter heading
+  if(!rtl){
+    const i=blocks.findIndex(x=>/^(chapter\s+[ivxlcdm\d]+|chapter\s+one|book\s+[ivxlcdm]+|part\s+[ivxlcdm]+)/i.test(x.replace(/\n/g,' ').trim()) && x.length<90);
+    if(i>0) blocks=blocks.slice(i);
+  }
+  let out=`<h1>${esc(b.t)}</h1><div class="meta">${esc(b.a||'')}</div>`;
+  for(const blk of blocks){
+    const one=blk.replace(/\n/g,' ').replace(/\s+/g,' ').trim();
+    if(one.length<80 && /^(الفصل|الباب|الجزء|chapter|part|book|مقدمة|تمهيد)/i.test(one)) out+=`<h2>${esc(cleanHeading(one))}</h2>`;
+    else out+=`<p>${esc(one)}</p>`;
+  }
+  return out;
+}
+function updProgress(){
+  const body=$('#rBody'); if(!body) return;
+  const max=body.scrollHeight-body.clientHeight;
+  const p=max>0? Math.min(1,Math.max(0,body.scrollTop/max)):0;
+  $('#rProg').style.width=(p*100)+'%';
+  if(R.id){ S.progress[R.id]={p:p, ts:Date.now()}; if(Math.random()<.25) save('rw_progress',S.progress); }
+}
+function closeReader(){
+  save('rw_progress',S.progress);
+  $('#reader').hidden=true; document.body.style.overflow='';
+  const b=S.byId[R.id]; if(b) route(location.hash.slice(1)||'home');
+}
+function openSettings(){
+  const s=S.settings;
+  $('#sheetInner').innerHTML=`<h3>إعدادات القراءة</h3>
+   <div class="row"><span class="lbl">حجم الخط</span><div class="stepper"><button data-size="-1">−</button><b>${s.size}</b><button data-size="1">+</button></div></div>
+   <div class="row"><span class="lbl">المظهر</span><div class="seg">${[['paper','فاتح'],['sepia','سيبيا'],['night','ليلي']].map(([k,n])=>`<button data-theme="${k}" class="${s.theme===k?'is-on':''}">${n}</button>`).join('')}</div></div>
+   <div class="row"><span class="lbl">الخط</span><div class="seg"><button data-serif="1" class="${s.serif?'is-on':''}">نسخ</button><button data-serif="0" class="${!s.serif?'is-on':''}">حديث</button></div></div>
+   <div class="row"><span class="lbl">تباعد الأسطر</span><div class="seg">${[[1.7,'ضيق'],[1.95,'عادي'],[2.2,'واسع']].map(([v,n])=>`<button data-line="${v}" class="${s.line==v?'is-on':''}">${n}</button>`).join('')}</div></div>`;
+  $('#sheet').hidden=false;
+  $('#sheet').onclick=e=>{
+    if(e.target.id==='sheet'){ $('#sheet').hidden=true; return; }
+    const b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.size){ S.settings.size=Math.min(32,Math.max(15,S.settings.size+parseInt(b.dataset.size))); }
+    if(b.dataset.theme){ S.settings.theme=b.dataset.theme; document.body.dataset.theme=b.dataset.theme==='night'?'dark':'light'; $('#reader').dataset.rt=b.dataset.theme; }
+    if(b.dataset.serif){ S.settings.serif=b.dataset.serif==='1'; }
+    if(b.dataset.line){ S.settings.line=parseFloat(b.dataset.line); }
+    save('rw_settings',S.settings);
+    const c=$('#rContent'); c.style.fontSize=S.settings.size+'px'; c.style.lineHeight=S.settings.line; c.style.fontFamily=S.settings.serif?'var(--serif)':'var(--ui)';
+    openSettings();
+  };
+}
+function addMark(){
+  if(!R.id) return;
+  const body=$('#rBody'); const max=body.scrollHeight-body.clientHeight;
+  const p=max>0? body.scrollTop/max:0;
+  const arr=S.marks[R.id]||[];
+  arr.push({p:p, ts:Date.now(), text:'صفحة '+Math.round(p*100)+'%'});
+  S.marks[R.id]=arr; save('rw_marks',S.marks); toast('تمت إضافة إشارة');
+}
+
+window.RW = {S, route, toast, nf};
+document.addEventListener('DOMContentLoaded', boot);
+})();
