@@ -171,24 +171,36 @@ function route(r){
   const [name,arg]=r.split('/');
   S.view=name||'home';
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('is-on',t.dataset.tab===S.view));
-  if(name==='book' && S.byId[arg]) { view.innerHTML=renderBook(S.byId[arg]); return; }
+  if(name==='book' && S.byId[arg]) { view.innerHTML=renderBook(S.byId[arg]); if(window.RWAPI) RWAPI.bump(S.byId[arg].id,'view'); return; }
   if(name==='search'){
     view.innerHTML=renderSearch(arg?decodeURIComponent(arg):'');
     const i=$('#q'), box=$('#results');
     if(i){ i.focus();
-      i.oninput=()=>{ if(box) box.innerHTML=renderResults(i.value); };
+      i.oninput=()=>{ if(box) box.innerHTML=renderResults(i.value);
+        if(window.RWAPI){ RWAPI.userSearch(i.value).then(h=>{ if(h && box) box.innerHTML = h + box.innerHTML; }); } };
     }
     return;
   }
   if(name==='trending'){ view.innerHTML=renderTrending(); return; }
   if(name==='new'){ view.innerHTML=`<div class="sec"><div class="sec-head"><h2>أضيف حديثًا</h2></div></div><div class="grid">${sorted(S.books,'new').slice(0,60).map(bookCard).join('')}</div>`; return; }
   if(name==='me'){ view.innerHTML=renderMe(); return; }
+  if(name==='u' && arg){ view.innerHTML='<div class="empty">…</div>'; if(window.RWAPI) window.RWAPI.profilePage(decodeURIComponent(arg)).then(h=>{ if(view) view.innerHTML=h; }); return; }
   view.innerHTML=renderHome();
 }
 function renderMe(){
   if(!S.user) return `<div class="empty"><div style="font-size:15px;color:var(--ink2);margin-bottom:16px">سجّل بحساب جوجل عشان تحفظ مكتبتك وتشاركها</div>
     <button class="btn brand" id="btnGoogle" style="max-width:280px;margin:0 auto">الدخول بحساب جوجل</button>
     <div style="margin-top:16px"><a class="btn ghost" href="riwayat.apk" download style="max-width:280px;margin:0 auto">حمّل تطبيق أندرويد (APK)</a></div></div>`;
+  if(window.RWAPI && RWAPI.me && RWAPI.me()){
+    const m=RWAPI.me();
+    return `<div class="profile-head"><div class="avatar">${esc((m.name||'ر')[0])}</div>
+      <div class="pname">${esc(m.name||m.username)}</div><div class="puser" dir="ltr">@${esc(m.username||'')}</div>
+      ${m.age?`<div class="puser">${esc(m.age)} سنة</div>`:''}</div>
+      <div class="sec"><button class="btn" id="btnUpload">ارفع كتاب من جهازك</button></div>
+      <div class="sec" style="padding-top:12px"><a class="btn ghost" href="#u/${esc(m.username||'')}">شوف صفحتي العامة</a></div>
+      <div class="sec" style="padding-top:12px"><a class="btn ghost" href="riwayat.apk" download>حمّل تطبيق أندرويد (APK)</a></div>
+      <div class="sec" style="padding-top:12px"><button class="btn ghost" id="btnSignOut">خروج</button></div>`;
+  }
   return `<div class="profile-head"><div class="avatar">${esc((S.user.name||'ر')[0])}</div>
    <div class="pname">${esc(S.user.name)}</div><div class="puser">@${esc(S.user.username||'')}</div></div>
    <div class="stats"><div class="stat"><b>${nf((S.user.uploads||0))}</b><span>كتب رفعتها</span></div>
@@ -222,7 +234,7 @@ function onClick(e){
 const R={ id:null, el:null, chapters:[], chars:0 };
 async function openReader(id, pos){
   const b=S.byId[id]; if(!b) return;
-  R.id=id; $('#reader').hidden=false; document.body.style.overflow='hidden';
+  R.id=id; if(window.RWAPI) RWAPI.bump(id,'read'); $('#reader').hidden=false; document.body.style.overflow='hidden';
   $('#rTitle').textContent=b.t;
   $('#reader').dataset.rt=S.settings.theme;
   const c=$('#rContent'); c.className='r-content loading'; c.textContent='جارٍ فتح الكتاب…';
@@ -311,4 +323,163 @@ function addMark(){
 
 window.RW = {S, route, toast, nf};
 document.addEventListener('DOMContentLoaded', boot);
+})();
+/* روايات — الحسابات: جوجل، البروفايل العام، الرفع، العدادات */
+(function(){
+'use strict';
+const SB = { url: 'https://nhwxyyqwpvpimobqpmaa.supabase.co', key: 'sb_publishable_B0_HFSZiJOO9bxDJj5LBeg_qfJTHk7j' };
+const SITE = location.origin + location.pathname;
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S = null;                    // window.RW.S
+let session = load('rw_session', null);
+let me = null;                   // profile row
+
+function load(k,d){ try{const v=JSON.parse(localStorage.getItem(k)); return v==null?d:v;}catch(e){return d;} }
+function save(k,v){ try{localStorage.setItem(k,JSON.stringify(v));}catch(e){} }
+function toast(m){ if(window.RW&&RW.toast) RW.toast(m); }
+
+function sb(path, opts){
+  opts = opts || {};
+  const h = Object.assign({'apikey':SB.key,'Authorization':'Bearer '+((session&&session.access_token)||SB.key)}, opts.headers||{});
+  return fetch(SB.url+path, Object.assign({}, opts, {headers:h}));
+}
+async function sbj(path, opts){ const r=await sb(path,opts); if(!r.ok) throw new Error('sb '+r.status); const t=await r.text(); return t?JSON.parse(t):null; }
+
+/* ---------- session ---------- */
+function parseHash(){
+  if(!location.hash.includes('access_token')) return false;
+  const p = new URLSearchParams(location.hash.slice(1));
+  const at = p.get('access_token'), rt = p.get('refresh_token');
+  if(!at) return false;
+  session = {access_token:at, refresh_token:rt, at:Date.now()};
+  save('rw_session', session);
+  history.replaceState(null,'',SITE);
+  return true;
+}
+function uidFromToken(){
+  try{ const p = JSON.parse(atob(session.access_token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))); return p.sub; }catch(e){ return null; }
+}
+async function refresh(){
+  if(!session || !session.refresh_token) return false;
+  try{
+    const r = await fetch(SB.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'apikey':SB.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:session.refresh_token})});
+    if(!r.ok) return false;
+    const d = await r.json();
+    session = {access_token:d.access_token, refresh_token:d.refresh_token, at:Date.now()};
+    save('rw_session', session); return true;
+  }catch(e){ return false; }
+}
+async function loadMe(){
+  if(!session) return null;
+  const uid = uidFromToken(); if(!uid) return null;
+  try{
+    const rows = await sbj('/rest/v1/rw_profiles?uid=eq.'+uid+'&select=*');
+    me = rows && rows[0] ? rows[0] : null;
+  }catch(e){ me = null; }
+  return me;
+}
+function signIn(){
+  location.href = SB.url + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(SITE);
+}
+function signOut(){ session=null; me=null; save('rw_session',null); location.hash='me'; location.reload(); }
+
+/* ---------- profile ---------- */
+async function completeProfile(){
+  const uid = uidFromToken(); if(!uid) return;
+  const uname = (prompt('اختار يوزرنيم (حروف إنجليزي وأرقام)')||'').trim().toLowerCase().replace(/[^a-z0-9_]/g,'');
+  if(!uname){ toast('لازم يوزرنيم'); return; }
+  const name = (prompt('اسمك اللي يظهر للناس')||uname).trim();
+  const age = parseInt(prompt('سنك (اختياري)')||'0',10)||null;
+  const row = {uid:uid, username:uname, name:name, age:age};
+  const r = await sb('/rest/v1/rw_profiles',{method:'POST',headers:{'Content-Type':'application/json','Prefer':'resolution=merge-duplicates'},body:JSON.stringify(row)});
+  if(!r.ok){ toast('اليوزرنيم مستخدم، جرّب غيره'); return; }
+  me = row; render();
+}
+
+async function profilePage(username){
+  let p=null, books=[];
+  try{
+    const rows = await sbj('/rest/v1/rw_profiles?username=eq.'+encodeURIComponent(username)+'&select=*');
+    p = rows && rows[0];
+    if(p){ books = await sbj('/rest/v1/rw_books?uploader=eq.'+p.uid+'&select=*&order=created_at.desc') || []; }
+  }catch(e){}
+  if(!p) return '<div class="empty">مفيش حساب بالاسم ده</div>';
+  const total = books.reduce((a,b)=>a+(b.views||0),0), reads = books.reduce((a,b)=>a+(b.reads||0),0), likes = books.reduce((a,b)=>a+(b.likes||0),0);
+  return `<div class="profile-head"><div class="avatar">${esc((p.name||'ر')[0])}</div>
+    <div class="pname">${esc(p.name||p.username)}</div><div class="puser" dir="ltr">@${esc(p.username)}</div>
+    ${p.age?`<div class="puser">${esc(p.age)} سنة</div>`:''}</div>
+    <div class="stats">
+      <div class="stat"><b>${books.length}</b><span>كتاب</span></div>
+      <div class="stat"><b>${total}</b><span>مشاهدة</span></div>
+      <div class="stat"><b>${reads}</b><span>قراءة</span></div>
+      <div class="stat"><b>${likes}</b><span>إعجاب</span></div></div>
+    <div class="sec"><div class="sec-head"><h2>كتب ${esc(p.name||p.username)}</h2></div></div>
+    ${books.length? books.map(b=>`<div class="result-row" data-up="${esc(b.file_url||'')}" data-title="${esc(b.title)}">
+        <div style="min-width:0"><div class="rt">${esc(b.title)}</div><div class="ra">${esc(b.author||'')} • ${b.views||0} مشاهدة • ${b.likes||0} إعجاب</div></div></div>`).join('')
+      : '<div class="empty">لسه مرفعش كتب</div>'}`;
+}
+
+async function userSearch(q){
+  if(!q || q.length<2) return '';
+  try{
+    const rows = await sbj('/rest/v1/rw_profiles?or=(username.ilike.*'+encodeURIComponent(q)+'*,name.ilike.*'+encodeURIComponent(q)+'*)&select=username,name&limit=8');
+    if(!rows || !rows.length) return '';
+    return `<div class="sec"><div class="sec-head"><h2>حسابات</h2></div></div>` +
+      rows.map(p=>`<div class="result-row" data-profile="${esc(p.username)}"><div class="avatar" style="width:44px;height:44px;font-size:18px;margin:0">${esc((p.name||'ر')[0])}</div>
+        <div style="min-width:0"><div class="rt">${esc(p.name||p.username)}</div><div class="ra" dir="ltr">@${esc(p.username)}</div></div></div>`).join('');
+  }catch(e){ return ''; }
+}
+
+/* ---------- upload ---------- */
+async function uploadBook(){
+  if(!session){ toast('سجّل دخول الأول'); signIn(); return; }
+  const f = document.createElement('input'); f.type='file'; f.accept='.txt,.epub,.pdf';
+  f.onchange = async () => {
+    const file = f.files[0]; if(!file) return;
+    const title = prompt('اسم الكتاب', file.name.replace(/\.[^.]+$/,'')) || file.name;
+    if(!title) return;
+    const author = prompt('اسم الكاتب', '') || '';
+    toast('بيرفع…');
+    try{
+      const uid = uidFromToken();
+      const path = uid + '/' + Date.now() + '-' + file.name.replace(/[^\w.\-]+/g,'_');
+      const up = await fetch(SB.url+'/storage/v1/object/riwayat/'+path, {method:'POST', headers:{'apikey':SB.key,'Authorization':'Bearer '+session.access_token,'Content-Type':file.type||'application/octet-stream','x-upsert':'true'}, body:file});
+      if(!up.ok) throw new Error('upload '+up.status);
+      const url = SB.url + '/storage/v1/object/public/riwayat/' + path;
+      const ext = (file.name.split('.').pop()||'').toLowerCase();
+      const row = {title:title, author:author, lang:/[\u0600-\u06FF]/.test(title)?'ar':'en', file_url:url, file_type:ext, uploader:uid, uploader_name:(me&&me.name)||''};
+      const ins = await sb('/rest/v1/rw_books',{method:'POST',headers:{'Content-Type':'application/json','Prefer':'return=representation'},body:JSON.stringify(row)});
+      if(!ins.ok) throw new Error('row '+ins.status);
+      toast('اترفع ✓'); location.hash='u/'+((me&&me.username)||'');
+    }catch(e){ toast('الرفع فشل: '+e.message); }
+  };
+  f.click();
+}
+
+/* ---------- counters ---------- */
+function bump(bookId, kind){ try{ sb('/rest/v1/rpc/rw_bump',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_book:bookId,p_kind:kind})}); }catch(e){} }
+
+/* ---------- hook into the app ---------- */
+function render(){ if(window.RW && RW.route) RW.route(location.hash.slice(1)||'home'); }
+
+function boot(){
+  S = window.RW && RW.S;
+  parseHash();
+  loadMe().then(()=>{ if(session && !me) completeProfile(); render(); });
+  document.addEventListener('click', async e=>{
+    const g = e.target.closest('#btnGoogle,[data-profile],[data-up],#btnUpload,#btnSignOut');
+    if(!g) return;
+    if(g.id==='btnGoogle'){ signIn(); return; }
+    if(g.id==='btnUpload'){ uploadBook(); return; }
+    if(g.id==='btnSignOut'){ signOut(); return; }
+    if(g.dataset.profile){ location.hash='u/'+g.dataset.profile; return; }
+    if(g.dataset.up){ window.open(g.dataset.up,'_blank'); return; }
+  });
+  // reader hooks
+  const origOpen = window.openReaderHook;
+  window.RWAPI = { signIn, signOut, bump, userSearch, profilePage, me:()=>me, hasSession:()=>!!session };
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', ()=>setTimeout(boot,300));
+else setTimeout(boot,300);
 })();
