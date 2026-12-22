@@ -177,7 +177,7 @@ def main():
         words = len(text.split())
         return {'id': b['id'], 't': b['t'], 'a': b['a'], 'l': b['l'], 'y': b.get('y', ''),
                 'c': b.get('c', []), 'f': 'books/%s.txt.gz' % b['id'], 'w': words,
-                'r': b.get('r', 900), 'd': b.get('d', '')}
+                'r': b.get('r', 900), 'd': b.get('d', ''), 'cv': b.get('cv', '')}
 
     english = [b for b in books if b['l'] == 'en']
     arabic = [b for b in books if b['l'] != 'en']
