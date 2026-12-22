@@ -179,7 +179,9 @@ def main():
         words = len(text.split())
         return {'id': b['id'], 't': b['t'], 'a': b['a'], 'l': b['l'], 'y': b.get('y', ''),
                 'c': b.get('c', []), 'f': 'books/%s.txt.gz' % b['id'], 'w': words,
-                'r': b.get('r', 900), 'd': b.get('d', ''), 'cv': b.get('cv', '')}
+                'r': b.get('r', 900), 'd': b.get('d', ''),
+                'cv': b.get('cv') or (('https://www.gutenberg.org/cache/epub/%s/pg%s.cover.medium.jpg'
+                                       % (b['src'], b['src'])) if b['l'] == 'en' else '')}
 
     english = [b for b in books if b['l'] == 'en']
     arabic = [b for b in books if b['l'] != 'en']
