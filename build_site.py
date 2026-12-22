@@ -184,10 +184,17 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
         for r in ex.map(work, english):
             if r: out_books.append(r)
+    # Wikisource throttles shared CI addresses hard, so the Arabic pass is bounded:
+    # whatever does not finish inside the budget is skipped rather than stalling the deploy.
+    budget = float(os.environ.get('AR_BUDGET_SECONDS', '420'))
+    deadline = time.time() + budget
     for b in arabic:
+        if time.time() > deadline:
+            print('SKIP %s budget exhausted' % b['id'], file=sys.stderr)
+            continue
         r = work(b)
         if r: out_books.append(r)
-        time.sleep(0.4)
+        time.sleep(0.3)
     out_books.sort(key=lambda x: (x['r'], x['t']))
     json.dump({'count': len(out_books), 'books': out_books},
               open(os.path.join(OUT, 'books.json'), 'w', encoding='utf-8'), ensure_ascii=False)
