@@ -111,7 +111,7 @@ def main():
     books = json.load(open(os.path.join(ROOT, 'manifest.json'), encoding='utf-8'))['books']
     for d in ('books', 'assets'):
         os.makedirs(os.path.join(OUT, d), exist_ok=True)
-    for f in ('index.html', 'styles.css', 'app.js', 'manifest.webmanifest'):
+    for f in ('index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'riwayat.apk'):
         p = os.path.join(ROOT, f)
         if os.path.exists(p):
             open(os.path.join(OUT, f), 'wb').write(open(p, 'rb').read())
