@@ -135,7 +135,10 @@ function renderSearch(q){
      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
      <input id="q" placeholder="ابحث باسم الكتاب أو الكاتب" value="${esc(q||'')}" autocomplete="off">
    </div>
-   ${!q?`<div class="sec"><div class="sec-head"><h2>تصفح بالتصنيف</h2></div></div>
+   <div id="results">${renderResults(q)}</div>`; }
+function renderResults(q){
+  const res=q? searchBooks(q):[];
+  return `${!q?`<div class="sec"><div class="sec-head"><h2>تصفح بالتصنيف</h2></div></div>
      <div class="chips">${categories().map(c=>`<button class="chip" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div>
      <div class="sec"><div class="sec-head"><h2>مؤلفون</h2></div></div>
      <div class="chips">${[...new Set(S.books.map(b=>b.a).filter(Boolean))].slice(0,24).map(a=>`<button class="chip" data-author="${esc(a)}">${esc(a)}</button>`).join('')}</div>`
@@ -169,7 +172,14 @@ function route(r){
   S.view=name||'home';
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('is-on',t.dataset.tab===S.view));
   if(name==='book' && S.byId[arg]) { view.innerHTML=renderBook(S.byId[arg]); return; }
-  if(name==='search'){ view.innerHTML=renderSearch(arg?decodeURIComponent(arg):''); const i=$('#q'); if(i){ i.focus(); i.oninput=()=>{ const q=i.value; const box=view; const res=q?searchBooks(q):[]; }; } return; }
+  if(name==='search'){
+    view.innerHTML=renderSearch(arg?decodeURIComponent(arg):'');
+    const i=$('#q'), box=$('#results');
+    if(i){ i.focus();
+      i.oninput=()=>{ if(box) box.innerHTML=renderResults(i.value); };
+    }
+    return;
+  }
   if(name==='trending'){ view.innerHTML=renderTrending(); return; }
   if(name==='new'){ view.innerHTML=`<div class="sec"><div class="sec-head"><h2>أضيف حديثًا</h2></div></div><div class="grid">${sorted(S.books,'new').slice(0,60).map(bookCard).join('')}</div>`; return; }
   if(name==='me'){ view.innerHTML=renderMe(); return; }
