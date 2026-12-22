@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the روايات site: download public-domain texts, write _site/."""
-import json, os, re, gzip, sys, time, urllib.request, urllib.parse, concurrent.futures
+import json, os, re, gzip, sys, time, zipfile, urllib.request, urllib.parse, concurrent.futures
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -8,11 +8,15 @@ OUT = os.path.join(ROOT, '_site')
 UA = {'User-Agent': 'Mozilla/5.0 (RiwayatReader build)'}
 UA_CHROME = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36'}
 
-def get(url, timeout=60, tries=4):
+def get(url, timeout=60, tries=6):
+    """Fetch with backoff; Wikimedia rate-limits (429) need a long pause."""
     last = None
     for i in range(tries):
         try:
             return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read()
+        except urllib.error.HTTPError as e:
+            last = e
+            time.sleep(20 * (i + 1) if e.code in (429, 503) else 2 + 3 * i)
         except Exception as e:
             last = e
             time.sleep(2 + 3 * i)
@@ -123,6 +127,32 @@ def fetch_fonts(dest):
             except Exception:
                 pass
 
+_arch = None
+
+def archived(b):
+    """Pre-fetched Arabic text committed to the repo as books_ar_part*.zip, so the
+    build does not depend on Wikisource rate limits."""
+    global _arch
+    if _arch is None:
+        _arch = {}
+        for i in range(1, 10):
+            p = os.path.join(ROOT, 'books_ar_part%d.zip' % i)
+            if not os.path.exists(p):
+                continue
+            try:
+                with zipfile.ZipFile(p) as z:
+                    for name in z.namelist():
+                        _arch[name] = z.read(name)
+            except Exception as e:
+                print('archive part %d failed: %s' % (i, e), file=sys.stderr)
+    name = b['id'] + '.txt.gz'
+    if name not in _arch:
+        return None
+    try:
+        return gzip.decompress(_arch[name]).decode('utf-8')
+    except Exception:
+        return None
+
 def main():
     books = json.load(open(os.path.join(ROOT, 'manifest.json'), encoding='utf-8'))['books']
     for d in ('books', 'assets'):
@@ -136,7 +166,9 @@ def main():
     out_books = []
     def work(b):
         try:
-            text = fetch_en(b) if b['l'] == 'en' else fetch_ar(b)
+            text = archived(b) if b['l'] == 'ar' else None
+            if not text:
+                text = fetch_en(b) if b['l'] == 'en' else fetch_ar(b)
         except Exception as e:
             print('SKIP', b['id'], e, file=sys.stderr); return None
         gz = os.path.join(OUT, 'books', b['id'] + '.txt.gz')
@@ -147,9 +179,15 @@ def main():
                 'c': b.get('c', []), 'f': 'books/%s.txt.gz' % b['id'], 'w': words,
                 'r': b.get('r', 900), 'd': b.get('d', '')}
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
-        for r in ex.map(work, books):
+    english = [b for b in books if b['l'] == 'en']
+    arabic = [b for b in books if b['l'] != 'en']
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+        for r in ex.map(work, english):
             if r: out_books.append(r)
+    for b in arabic:
+        r = work(b)
+        if r: out_books.append(r)
+        time.sleep(0.4)
     out_books.sort(key=lambda x: (x['r'], x['t']))
     json.dump({'count': len(out_books), 'books': out_books},
               open(os.path.join(OUT, 'books.json'), 'w', encoding='utf-8'), ensure_ascii=False)
