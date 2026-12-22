@@ -57,26 +57,42 @@ def ws_api(params):
     url = 'https://ar.wikisource.org/w/api.php?' + urllib.parse.urlencode(params)
     return json.loads(get(url, timeout=90))
 
+def ar_to_text(html):
+    p = _Text(); p.feed(html)
+    t = ''.join(p.out)
+    t = re.sub(r'[ \t\u00a0]+', ' ', t)
+    return re.sub(r'\n\s*\n+', '\n\n', t).strip()
+
 def fetch_ar(b):
+    """Arabic book from ar.wikisource: the page itself, then its subpages
+    (Wikisource splits long works as '<book>/<part>')."""
     page = b['src']
+    parts = []
+    total = 0
+    def add(t):
+        nonlocal total
+        if t:
+            parts.append(t); total += len(t)
     r = ws_api({'action': 'parse', 'page': page, 'prop': 'text|links', 'format': 'json',
                 'formatversion': 2, 'redirects': 1})
     if 'parse' not in r: raise RuntimeError('wikisource page missing: %s' % page)
-    def to_text(html):
-        p = _Text(); p.feed(html)
-        t = ''.join(p.out)
-        t = re.sub(r'[ \t\u00a0]+', ' ', t)
-        return re.sub(r'\n\s*\n+', '\n\n', t).strip()
-    parts = [to_text(r['parse']['text'])]
+    add(ar_to_text(r['parse']['text']))
     links = [l.get('title', '') for l in r['parse'].get('links', []) if l.get('ns') == 0]
-    base = page.split(' (')[0]
-    subs = [l for l in dict.fromkeys(links) if l.startswith(base + '/')][:120]
-    if len(parts[0]) < 3000 and subs:
-        for s in subs:
+    if total < 40000:
+        ap = []
+        try:
+            rr = ws_api({'action': 'query', 'list': 'allpages', 'apprefix': page,
+                         'apnamespace': '0', 'aplimit': '500', 'format': 'json', 'formatversion': 2})
+            ap = [x['title'] for x in rr['query']['allpages']]
+        except Exception:
+            pass
+        subs = [x for x in dict.fromkeys(links + ap) if x != page and x.startswith(page)][:70]
+        for sub in subs:
+            if total > 3000000: break
             try:
-                rr = ws_api({'action': 'parse', 'page': s, 'prop': 'text', 'format': 'json',
-                             'formatversion': 2, 'redirects': 1})
-                if 'parse' in rr: parts.append(to_text(rr['parse']['text']))
+                rr2 = ws_api({'action': 'parse', 'page': sub, 'prop': 'text', 'format': 'json',
+                              'formatversion': 2, 'redirects': 1})
+                if 'parse' in rr2: add(ar_to_text(rr2['parse']['text']))
             except Exception:
                 pass
     return re.sub(r'\n{3,}', '\n\n', '\n\n'.join(parts)).strip()
@@ -111,7 +127,7 @@ def main():
     books = json.load(open(os.path.join(ROOT, 'manifest.json'), encoding='utf-8'))['books']
     for d in ('books', 'assets'):
         os.makedirs(os.path.join(OUT, d), exist_ok=True)
-    for f in ('index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'riwayat.apk'):
+    for f in ('index.html', 'styles.css', 'app.js', 'account.js', 'manifest.webmanifest', 'riwayat.apk'):
         p = os.path.join(ROOT, f)
         if os.path.exists(p):
             open(os.path.join(OUT, f), 'wb').write(open(p, 'rb').read())
@@ -131,7 +147,7 @@ def main():
                 'c': b.get('c', []), 'f': 'books/%s.txt.gz' % b['id'], 'w': words,
                 'r': b.get('r', 900), 'd': b.get('d', '')}
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
         for r in ex.map(work, books):
             if r: out_books.append(r)
     out_books.sort(key=lambda x: (x['r'], x['t']))
