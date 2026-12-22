@@ -34,9 +34,16 @@ function cover(b){
   const h=hash(b.id), p=PAL[h%PAL.length], kind=h%6, W=300, H=440;
   const rtl = b.l==='ar';
   const title = b.t.replace(/\s*[;:].*$/,'').slice(0,70);
-  const maxc = rtl? 15 : 17;
-  const lines = wrap(title, maxc).slice(0,4);
-  const fs = lines.length>3? 30 : lines.length>2? 34 : 40;
+  let maxc = rtl? 15 : 17, lines = wrap(title, maxc).slice(0,4), fs = 40;
+  // shrink until the longest line fits inside the cover width
+  for(let i=0;i<10;i++){
+    const est = Math.max(...lines.map(l=>l.length)) * fs * (rtl?0.47:0.52);
+    if(est <= 252) break;
+    fs -= 2;
+    if(fs < 24){ maxc = Math.max(8, maxc-1); lines = wrap(title, maxc).slice(0,4); fs = 34; }
+  }
+  if(lines.length>3) fs = Math.min(fs, 30);
+  else if(lines.length>2) fs = Math.min(fs, 34);
   const fam = rtl? "Amiri,serif" : "Georgia,serif";
   let art='';
   if(kind===0) art=`<circle cx="150" cy="150" r="96" fill="none" stroke="${p[2]}" stroke-width="2" opacity=".55"/><circle cx="150" cy="150" r="66" fill="${p[2]}" opacity=".14"/>`;
@@ -45,7 +52,9 @@ function cover(b){
   if(kind===3) art=`<g opacity=".5">${Array.from({length:5},(_,i)=>`<rect x="${40+i*46}" y="${70+((i%2)*26)}" width="26" height="${150-((i%2)*30)}" rx="13" fill="${p[2]}" opacity=".25"/>`).join('')}</g>`;
   if(kind===4) art=`<g opacity=".45" stroke="${p[2]}" stroke-width="2" fill="none"><rect x="52" y="60" width="196" height="180" rx="90"/><rect x="76" y="84" width="148" height="132" rx="66"/></g>`;
   if(kind===5) art=`<g opacity=".55"><path d="M40 250 L110 150 L170 220 L230 120 L262 250 Z" fill="${p[2]}" opacity=".22"/><circle cx="222" cy="86" r="18" fill="${p[2]}" opacity=".4"/></g>`;
-  const tsp = lines.map((l,i)=>`<text stroke="none" x="150" y="${lines.length>2?196:214}" dy="${i*fs*1.12}" font-family="${fam}" font-size="${fs}" font-weight="700" fill="${p[1]}" text-anchor="middle">${esc(l)}</text>`).join('');
+  const blockH = lines.length*fs*1.16;
+  const topY = Math.max(120, 300 - blockH);
+  const tsp = lines.map((l,i)=>`<text stroke="none" x="150" y="${topY + i*fs*1.16}" font-family="${fam}" font-size="${fs}" font-weight="700" fill="${p[1]}" text-anchor="middle">${esc(l)}</text>`).join('');
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
    <rect width="${W}" height="${H}" fill="${p[0]}"/>
    <rect x="0" y="0" width="${W}" height="${H}" fill="url(#g${h%3})"/>
@@ -168,14 +177,16 @@ function route(r){
 }
 function renderMe(){
   if(!S.user) return `<div class="empty"><div style="font-size:15px;color:var(--ink2);margin-bottom:16px">سجّل بحساب جوجل عشان تحفظ مكتبتك وتشاركها</div>
-    <button class="btn brand" id="btnGoogle" style="max-width:280px;margin:0 auto">الدخول بحساب جوجل</button></div>`;
+    <button class="btn brand" id="btnGoogle" style="max-width:280px;margin:0 auto">الدخول بحساب جوجل</button>
+    <div style="margin-top:16px"><a class="btn ghost" href="riwayat.apk" download style="max-width:280px;margin:0 auto">حمّل تطبيق أندرويد (APK)</a></div></div>`;
   return `<div class="profile-head"><div class="avatar">${esc((S.user.name||'ر')[0])}</div>
    <div class="pname">${esc(S.user.name)}</div><div class="puser">@${esc(S.user.username||'')}</div></div>
    <div class="stats"><div class="stat"><b>${nf((S.user.uploads||0))}</b><span>كتب رفعتها</span></div>
    <div class="stat"><b>${nf(S.user.views||0)}</b><span>مشاهدة</span></div>
    <div class="stat"><b>${nf(S.user.reads||0)}</b><span>قراءة</span></div>
    <div class="stat"><b>${nf(S.user.likes||0)}</b><span>إعجاب</span></div></div>
-   <div class="sec"><button class="btn" id="btnUpload">ارفع كتاب من جهازك</button></div>`;
+   <div class="sec"><button class="btn" id="btnUpload">ارفع كتاب من جهازك</button></div>
+   <div class="sec" style="padding-top:14px"><a class="btn ghost" href="riwayat.apk" download>حمّل تطبيق أندرويد (APK)</a></div>`;
 }
 
 /* ---------- interactions ---------- */
