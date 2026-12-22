@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, '_site')
-UA = {'User-Agent': 'Mozilla/5.0 (RiwayatReader build)'}
+UA = {'User-Agent': 'KhizantiLibraryBuilder/1.1 (https://github.com/Botcyber/riwayat; library curation) python-urllib'}
 UA_CHROME = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36'}
 
 def get(url, timeout=60, tries=6):
@@ -58,6 +58,8 @@ class _Text(HTMLParser):
         if not s.skip: s.out.append(d)
 
 def ws_api(params):
+    params = dict(params)
+    params.setdefault('maxlag', '5')
     url = 'https://ar.wikisource.org/w/api.php?' + urllib.parse.urlencode(params)
     return json.loads(get(url, timeout=90))
 
@@ -186,7 +188,7 @@ def main():
             if r: out_books.append(r)
     # Wikisource throttles shared CI addresses hard, so the Arabic pass is bounded:
     # whatever does not finish inside the budget is skipped rather than stalling the deploy.
-    budget = float(os.environ.get('AR_BUDGET_SECONDS', '420'))
+    budget = float(os.environ.get('AR_BUDGET_SECONDS', '900'))
     deadline = time.time() + budget
     for b in arabic:
         if time.time() > deadline:
