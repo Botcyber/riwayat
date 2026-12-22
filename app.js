@@ -387,14 +387,24 @@ function signOut(){ session=null; me=null; save('rw_session',null); location.has
 /* ---------- profile ---------- */
 async function completeProfile(){
   const uid = uidFromToken(); if(!uid) return;
-  const uname = (prompt('اختار يوزرنيم (حروف إنجليزي وأرقام)')||'').trim().toLowerCase().replace(/[^a-z0-9_]/g,'');
-  if(!uname){ toast('لازم يوزرنيم'); return; }
-  const name = (prompt('اسمك اللي يظهر للناس')||uname).trim();
-  const age = parseInt(prompt('سنك (اختياري)')||'0',10)||null;
-  const row = {uid:uid, username:uname, name:name, age:age};
-  const r = await sb('/rest/v1/rw_profiles',{method:'POST',headers:{'Content-Type':'application/json','Prefer':'resolution=merge-duplicates'},body:JSON.stringify(row)});
-  if(!r.ok){ toast('اليوزرنيم مستخدم، جرّب غيره'); return; }
-  me = row; render();
+  const sh = document.getElementById('sheet'), inner = document.getElementById('sheetInner');
+  if(!sh||!inner) return;
+  inner.innerHTML = `<h3>كمّل حسابك</h3>
+    <div class="row"><span class="lbl">الاسم</span><input id="pfName" class="inp" placeholder="اسمك اللي يظهر للناس"></div>
+    <div class="row"><span class="lbl">اليوزرنيم</span><input id="pfUser" class="inp" dir="ltr" placeholder="username"></div>
+    <div class="row"><span class="lbl">السن (اختياري)</span><input id="pfAge" class="inp" type="number" inputmode="numeric" placeholder="—"></div>
+    <div style="margin-top:14px"><button class="btn brand" id="pfSave">حفظ ومتابعة</button></div>`;
+  sh.hidden = false;
+  document.getElementById('pfSave').onclick = async () => {
+    const uname = (document.getElementById('pfUser').value||'').trim().toLowerCase().replace(/[^a-z0-9_]/g,'');
+    const name = (document.getElementById('pfName').value||'').trim() || uname;
+    const age = parseInt(document.getElementById('pfAge').value||'0',10)||null;
+    if(uname.length<3){ toast('اليوزرنيم ٣ حروف على الأقل'); return; }
+    const row = {uid:uid, username:uname, name:name, age:age};
+    const r = await sb('/rest/v1/rw_profiles',{method:'POST',headers:{'Content-Type':'application/json','Prefer':'resolution=merge-duplicates'},body:JSON.stringify(row)});
+    if(!r.ok){ toast('اليوزرنيم مستخدم، جرّب غيره'); return; }
+    me = row; sh.hidden = true; render();
+  };
 }
 
 async function profilePage(username){
@@ -435,24 +445,34 @@ async function userSearch(q){
 async function uploadBook(){
   if(!session){ toast('سجّل دخول الأول'); signIn(); return; }
   const f = document.createElement('input'); f.type='file'; f.accept='.txt,.epub,.pdf';
-  f.onchange = async () => {
+  f.onchange = () => {
     const file = f.files[0]; if(!file) return;
-    const title = prompt('اسم الكتاب', file.name.replace(/\.[^.]+$/,'')) || file.name;
-    if(!title) return;
-    const author = prompt('اسم الكاتب', '') || '';
-    toast('بيرفع…');
-    try{
-      const uid = uidFromToken();
-      const path = uid + '/' + Date.now() + '-' + file.name.replace(/[^\w.\-]+/g,'_');
-      const up = await fetch(SB.url+'/storage/v1/object/riwayat/'+path, {method:'POST', headers:{'apikey':SB.key,'Authorization':'Bearer '+session.access_token,'Content-Type':file.type||'application/octet-stream','x-upsert':'true'}, body:file});
-      if(!up.ok) throw new Error('upload '+up.status);
-      const url = SB.url + '/storage/v1/object/public/riwayat/' + path;
-      const ext = (file.name.split('.').pop()||'').toLowerCase();
-      const row = {title:title, author:author, lang:/[\u0600-\u06FF]/.test(title)?'ar':'en', file_url:url, file_type:ext, uploader:uid, uploader_name:(me&&me.name)||''};
-      const ins = await sb('/rest/v1/rw_books',{method:'POST',headers:{'Content-Type':'application/json','Prefer':'return=representation'},body:JSON.stringify(row)});
-      if(!ins.ok) throw new Error('row '+ins.status);
-      toast('اترفع ✓'); location.hash='u/'+((me&&me.username)||'');
-    }catch(e){ toast('الرفع فشل: '+e.message); }
+    const sh = document.getElementById('sheet'), inner = document.getElementById('sheetInner');
+    if(!sh||!inner) return;
+    inner.innerHTML = `<h3>ارفع كتاب</h3>
+      <div class="row"><span class="lbl">الملف</span><span style="font-size:12px;color:var(--ink3)" dir="ltr">${esc(file.name)}</span></div>
+      <div class="row"><span class="lbl">اسم الكتاب</span><input id="upTitle" class="inp" value="${esc(file.name.replace(/\.[^.]+$/,''))}"></div>
+      <div class="row"><span class="lbl">الكاتب</span><input id="upAuthor" class="inp" placeholder="اسم الكاتب"></div>
+      <div style="margin-top:14px"><button class="btn brand" id="upGo">ارفع</button></div>`;
+    sh.hidden = false;
+    document.getElementById('upGo').onclick = async () => {
+      const title = (document.getElementById('upTitle').value||'').trim();
+      const author = (document.getElementById('upAuthor').value||'').trim();
+      if(!title){ toast('اكتب اسم الكتاب'); return; }
+      toast('بيرفع…');
+      try{
+        const uid = uidFromToken();
+        const path = uid + '/' + Date.now() + '-' + file.name.replace(/[^\w.\-]+/g,'_');
+        const up = await fetch(SB.url+'/storage/v1/object/riwayat/'+path, {method:'POST', headers:{'apikey':SB.key,'Authorization':'Bearer '+session.access_token,'Content-Type':file.type||'application/octet-stream','x-upsert':'true'}, body:file});
+        if(!up.ok) throw new Error('upload '+up.status);
+        const url = SB.url + '/storage/v1/object/public/riwayat/' + path;
+        const ext = (file.name.split('.').pop()||'').toLowerCase();
+        const row = {title:title, author:author, lang:/[\u0600-\u06FF]/.test(title)?'ar':'en', file_url:url, file_type:ext, uploader:uid, uploader_name:(me&&me.name)||''};
+        const ins = await sb('/rest/v1/rw_books',{method:'POST',headers:{'Content-Type':'application/json','Prefer':'return=representation'},body:JSON.stringify(row)});
+        if(!ins.ok) throw new Error('row '+ins.status);
+        sh.hidden = true; toast('اترفع ✓'); location.hash='u/'+((me&&me.username)||'');
+      }catch(e){ toast('الرفع فشل: '+e.message); }
+    };
   };
   f.click();
 }
