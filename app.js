@@ -67,7 +67,7 @@ function cover(b){
    ${rtl?'':`<text x="150" y="${400}" font-family="Georgia,serif" font-size="10" letter-spacing="2.5" fill="${p[1]}" opacity=".45" text-anchor="middle">RIWAYAT</text>`}
   </svg>`;
 }
-function coverOf(b){ return `<div class="cover">${cover(b)}</div>`; }
+function coverOf(b){ return `<div class="cover">${b.cover_url?`<img src="${esc(b.cover_url)}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:cover(b)}</div>`; }
 function bookCard(b){ return `<div class="book" data-book="${esc(b.id)}">${coverOf(b)}<div class="bt" dir="auto">${esc(b.t)}</div><div class="ba" dir="auto">${esc(b.a||'')}</div></div>`; }
 
 /* ---------- data ---------- */
@@ -125,6 +125,7 @@ function renderHome(){
 }
 function renderTrending(){
   const books=sorted(S.books,'top').slice(0,40);
+  if(window.RWAPI && RWAPI.trendingAccounts){ RWAPI.trendingAccounts().then(h=>{ if(h){ const v=document.getElementById('view'); if(v) v.innerHTML += h; } }); }
   return `<div class="sec"><div class="sec-head"><h2>الرائج الآن</h2></div>
    <p style="color:var(--ink3);font-size:13px;margin:0 0 14px">الأكثر قراءة هذا الأسبوع</p></div>
    <div class="grid">${books.map(bookCard).join('')}</div>`;
@@ -159,6 +160,10 @@ function renderBook(b){
     </div>
     <p style="color:var(--ink2);font-size:14px;line-height:1.8;margin:18px 0 16px">${esc(b.d||('من كلاسيكيات '+(b.l==='ar'?'الأدب العربي':'الأدب العالمي')+'. نص كامل متاح للقراءة.') )}</p>
     <button class="btn brand" data-read="${esc(b.id)}">${p?'أكمل القراءة':'ابدأ القراءة'}</button>
+    ${b.up?`<div style="display:flex;gap:10px;margin-top:10px">
+      <button class="btn ghost" data-like="${esc(b.bid)}">♥ إعجاب (${b.likes||0})</button>
+      ${b.file_url&&!/\.(txt)$/i.test(b.file_url)?`<a class="btn ghost" href="${esc(b.file_url)}" target="_blank">فتح الملف</a>`:''}
+    </div>`:''}
     <div style="display:flex;gap:10px;margin-top:10px">
       <button class="btn ghost" data-shelf="${esc(b.id)}">${S.shelf.includes(b.id)?'في مكتبتي ✓':'أضف لمكتبتي'}</button>
     </div>
@@ -213,8 +218,9 @@ function renderMe(){
 
 /* ---------- interactions ---------- */
 function onClick(e){
-  const t=e.target.closest('[data-book],[data-read],[data-cat],[data-go],[data-shelf],[data-author],.tab,#btnSearch,#btnAccount,#btnGoogle,#btnUpload,#rBack,#rSettings,#rBookmark');
+  const t=e.target.closest('[data-book],[data-read],[data-cat],[data-go],[data-shelf],[data-author],[data-like],.tab,#btnSearch,#btnAccount,#btnGoogle,#btnUpload,#rBack,#rSettings,#rBookmark');
   if(!t) return;
+  if(t.dataset.like){ if(window.toggleLike) window.toggleLike(t.dataset.like); return; }
   if(t.dataset.book){ location.hash='book/'+t.dataset.book; return; }
   if(t.dataset.read){ openReader(t.dataset.read, t.dataset.pos); return; }
   if(t.dataset.cat){ S.cat=t.dataset.cat; location.hash='home'; route('home'); return; }
@@ -477,6 +483,69 @@ async function uploadBook(){
   f.click();
 }
 
+/* ---------- uploaded books in the library ---------- */
+async function mergeUploads(){
+  if(!window.RW || !RW.S) return;
+  try{
+    const rows = await sbj('/rest/v1/rw_books?select=*&order=created_at.desc&limit=200');
+    if(!rows) return;
+    const S2 = RW.S;
+    rows.forEach(b=>{
+      const id = 'up-' + b.id;
+      if(S2.byId[id]) return;
+      const item = {id:id, t:b.title, a:b.author||'', l:b.lang||'ar', y:(b.created_at||'').slice(0,4),
+        c:[b.category||'مرفوع'], f:b.file_url, w:0, r:1500, d:b.description||'كتاب مرفوع من أحد القراء.',
+        cover_url:b.cover_url, up:true, views:b.views||0, likes:b.likes||0, uploader:b.uploader_name||'', bid:b.id};
+      S2.books.unshift(item); S2.byId[id]=item;
+    });
+    if(rows.length) render();
+  }catch(e){}
+}
+
+async function trendingAccounts(){
+  try{
+    const books = await sbj('/rest/v1/rw_books?select=uploader,likes,views,uploader_name') || [];
+    if(!books.length) return '';
+    const profs = await sbj('/rest/v1/rw_profiles?select=uid,username,name') || [];
+    const byUid = {};
+    profs.forEach(p=>byUid[p.uid]=p);
+    const agg = {};
+    books.forEach(b=>{ if(!b.uploader) return;
+      const a = agg[b.uploader] || (agg[b.uploader]={uid:b.uploader, books:0, likes:0, views:0, name:b.uploader_name||''});
+      a.books++; a.likes += b.likes||0; a.views += b.views||0; });
+    const list = Object.values(agg).map(a=>Object.assign(a, {username:(byUid[a.uid]||{}).username, name:(byUid[a.uid]||{}).name || a.name}))
+      .filter(a=>a.username).sort((x,y)=>(y.likes+y.views)-(x.likes+x.views)).slice(0,10);
+    if(!list.length) return '';
+    return `<div class="sec"><div class="sec-head"><h2>حسابات رائجة</h2></div></div>` +
+      list.map(a=>`<div class="result-row" data-profile="${esc(a.username)}">
+        <div class="avatar" style="width:46px;height:46px;font-size:19px;margin:0">${esc((a.name||'ر')[0])}</div>
+        <div style="min-width:0"><div class="rt">${esc(a.name||a.username)}</div>
+        <div class="ra" dir="ltr">@${esc(a.username)}</div></div>
+        <div style="margin-inline-start:auto;font-size:11.5px;color:var(--ink3);text-align:end">${a.books} كتاب<br>${a.likes} إعجاب</div></div>`).join('');
+  }catch(e){ return ''; }
+}
+
+async function likeState(bid){
+  if(!session) return {count:0, liked:false};
+  try{
+    const uid = uidFromToken();
+    const [c, mine] = await Promise.all([
+      sbj('/rest/v1/rw_books?id=eq.'+bid+'&select=likes'),
+      sbj('/rest/v1/rw_likes?book_id=eq.'+bid+'&uid=eq.'+uid+'&select=book_id')
+    ]);
+    return {count:(c&&c[0]&&c[0].likes)||0, liked:!!(mine&&mine.length)};
+  }catch(e){ return {count:0, liked:false}; }
+}
+async function toggleLike(bid){
+  if(!session){ toast('سجّل دخول الأول'); signIn(); return; }
+  const uid = uidFromToken();
+  const st = await likeState(bid);
+  if(st.liked) await sb('/rest/v1/rw_likes?book_id=eq.'+bid+'&uid=eq.'+uid,{method:'DELETE'});
+  else await sb('/rest/v1/rw_likes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:uid, book_id:bid})});
+  render();
+}
+window.toggleLike = toggleLike;
+
 /* ---------- counters ---------- */
 function bump(bookId, kind){ try{ sb('/rest/v1/rpc/rw_bump',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_book:bookId,p_kind:kind})}); }catch(e){} }
 
@@ -498,7 +567,8 @@ function boot(){
   });
   // reader hooks
   const origOpen = window.openReaderHook;
-  window.RWAPI = { signIn, signOut, bump, userSearch, profilePage, me:()=>me, hasSession:()=>!!session };
+  window.RWAPI = { signIn, signOut, bump, userSearch, profilePage, trendingAccounts, mergeUploads, me:()=>me, hasSession:()=>!!session };
+  setTimeout(mergeUploads, 900);
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', ()=>setTimeout(boot,300));
 else setTimeout(boot,300);
