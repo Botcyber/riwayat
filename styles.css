@@ -147,3 +147,4 @@ img{max-width:100%;display:block}
 .stepper button{width:34px;height:34px;border-radius:10px;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;font-size:17px}
 .toast{position:fixed;left:50%;bottom:calc(var(--tabh) + 18px);transform:translateX(-50%);z-index:90;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:12px;font-size:13px;box-shadow:var(--sh2);animation:fade .2s}
 .hidden{display:none!important}
+.inp{flex:1;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:9px 11px;font-family:inherit;font-size:14px;color:var(--ink);outline:none;min-width:0}
