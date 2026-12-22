@@ -1,0 +1,2236 @@
+{
+"books": [
+{
+"id": "1342",
+"src": "1342",
+"t": "Pride and Prejudice",
+"a": "Austen, Jane",
+"l": "en",
+"y": "1998",
+"c": [
+"رومانسية"
+],
+"r": 0
+},
+{
+"id": "1661",
+"src": "1661",
+"t": "The Adventures of Sherlock Holmes",
+"a": "Doyle, Arthur Conan",
+"l": "en",
+"y": "1999",
+"c": [
+"بوليسية"
+],
+"r": 5
+},
+{
+"id": "84",
+"src": "84",
+"t": "Frankenstein",
+"a": "Shelley, Mary Wollstonecraft",
+"l": "en",
+"y": "1993",
+"c": [
+"خيال علمي",
+"رعب"
+],
+"r": 6
+},
+{
+"id": "1184",
+"src": "1184",
+"t": "The Count of Monte Cristo",
+"a": "Dumas, Alexandre",
+"l": "en",
+"y": "1998",
+"c": [
+"مغامرات",
+"تاريخ"
+],
+"r": 7
+},
+{
+"id": "2600",
+"src": "2600",
+"t": "War and Peace",
+"a": "Tolstoy, Leo, graf",
+"l": "en",
+"y": "2001",
+"c": [
+"تاريخ"
+],
+"r": 8
+},
+{
+"id": "55",
+"src": "55",
+"t": "The Wonderful Wizard of Oz",
+"a": "Baum, L. Frank (Lyman Frank)",
+"l": "en",
+"y": "1993",
+"c": [
+"أطفال"
+],
+"r": 9
+},
+{
+"id": "28054",
+"src": "28054",
+"t": "The Brothers Karamazov",
+"a": "Dostoyevsky, Fyodor",
+"l": "en",
+"y": "2009",
+"c": [
+"اجتماع"
+],
+"r": 11
+},
+{
+"id": "36",
+"src": "36",
+"t": "The war of the worlds",
+"a": "Wells, H. G. (Herbert George)",
+"l": "en",
+"y": "2004",
+"c": [
+"خيال علمي",
+"تاريخ"
+],
+"r": 13
+},
+{
+"id": "345",
+"src": "345",
+"t": "Dracula",
+"a": "Stoker, Bram",
+"l": "en",
+"y": "1995",
+"c": [
+"رعب"
+],
+"r": 14
+},
+{
+"id": "98",
+"src": "98",
+"t": "A Tale of Two Cities",
+"a": "Dickens, Charles",
+"l": "en",
+"y": "1994",
+"c": [
+"تاريخ"
+],
+"r": 15
+},
+{
+"id": "45",
+"src": "45",
+"t": "Anne of Green Gables",
+"a": "Montgomery, L. M. (Lucy Maud)",
+"l": "en",
+"y": "2008",
+"c": [
+"تاريخ"
+],
+"r": 16
+},
+{
+"id": "8492",
+"src": "8492",
+"t": "The King in Yellow",
+"a": "Chambers, Robert W. (Robert William)",
+"l": "en",
+"y": "2005",
+"c": [
+"رعب",
+"قصص قصيرة",
+"اجتماع"
+],
+"r": 17
+},
+{
+"id": "1399",
+"src": "1399",
+"t": "Anna Karenina",
+"a": "Tolstoy, Leo, graf",
+"l": "en",
+"y": "1998",
+"c": [
+"رومانسية"
+],
+"r": 19
+},
+{
+"id": "145",
+"src": "145",
+"t": "Middlemarch",
+"a": "Eliot, George",
+"l": "en",
+"y": "1994",
+"c": [
+"رومانسية"
+],
+"r": 20
+},
+{
+"id": "7256",
+"src": "7256",
+"t": "The Gift of the Magi",
+"a": "Henry, O.",
+"l": "en",
+"y": "2005",
+"c": [
+"قصص قصيرة"
+],
+"r": 21
+},
+{
+"id": "1257",
+"src": "1257",
+"t": "The three musketeers",
+"a": "Dumas, Alexandre",
+"l": "en",
+"y": "1998",
+"c": [
+"مغامرات",
+"تاريخ"
+],
+"r": 22
+},
+{
+"id": "236",
+"src": "236",
+"t": "The Jungle Book",
+"a": "Kipling, Rudyard",
+"l": "en",
+"y": "2006",
+"c": [
+"أطفال",
+"مغامرات",
+"تاريخ"
+],
+"r": 25
+},
+{
+"id": "10007",
+"src": "10007",
+"t": "Carmilla",
+"a": "Le Fanu, Joseph Sheridan",
+"l": "en",
+"y": "2003",
+"c": [
+"رعب"
+],
+"r": 26
+},
+{
+"id": "996",
+"src": "996",
+"t": "Don Quixote",
+"a": "Cervantes Saavedra, Miguel de",
+"l": "en",
+"y": "2004",
+"c": [
+"رومانسية",
+"اجتماع"
+],
+"r": 27
+},
+{
+"id": "155",
+"src": "155",
+"t": "The Moonstone",
+"a": "Collins, Wilkie",
+"l": "en",
+"y": "2006",
+"c": [
+"بوليسية"
+],
+"r": 30
+},
+{
+"id": "583",
+"src": "583",
+"t": "The Woman in White",
+"a": "Collins, Wilkie",
+"l": "en",
+"y": "1996",
+"c": [
+"رعب",
+"رومانسية"
+],
+"r": 31
+},
+{
+"id": "204",
+"src": "204",
+"t": "The innocence of Father Brown",
+"a": "Chesterton, G. K. (Gilbert Keith)",
+"l": "en",
+"y": "2008",
+"c": [
+"بوليسية"
+],
+"r": 32
+},
+{
+"id": "174",
+"src": "174",
+"t": "The Picture of Dorian Gray",
+"a": "Wilde, Oscar",
+"l": "en",
+"y": "1994",
+"c": [
+"تاريخ",
+"فلسفة"
+],
+"r": 34
+},
+{
+"id": "5230",
+"src": "5230",
+"t": "The Invisible Man",
+"a": "Wells, H. G. (Herbert George)",
+"l": "en",
+"y": "2004",
+"c": [
+"خيال علمي"
+],
+"r": 35
+},
+{
+"id": "2680",
+"src": "2680",
+"t": "Meditations",
+"a": "Marcus Aurelius, Emperor of Rome, 121-180",
+"l": "en",
+"y": "2001",
+"c": [
+"فلسفة"
+],
+"r": 37
+},
+{
+"id": "175",
+"src": "175",
+"t": "The Phantom of the Opera",
+"a": "Leroux, Gaston",
+"l": "en",
+"y": "1994",
+"c": [
+"رعب"
+],
+"r": 41
+},
+{
+"id": "6133",
+"src": "6133",
+"t": "The Extraordinary Adventures of Arsène Lupin, Gentleman-Burglar",
+"a": "Leblanc, Maurice",
+"l": "en",
+"y": "2004",
+"c": [
+"بوليسية",
+"مغامرات",
+"قصص قصيرة"
+],
+"r": 42
+},
+{
+"id": "159",
+"src": "159",
+"t": "The island of Doctor Moreau",
+"a": "Wells, H. G. (Herbert George)",
+"l": "en",
+"y": "2004",
+"c": [
+"خيال علمي",
+"فلسفة"
+],
+"r": 43
+},
+{
+"id": "558",
+"src": "558",
+"t": "The Thirty-Nine Steps",
+"a": "Buchan, John",
+"l": "en",
+"y": "1996",
+"c": [
+"رواية"
+],
+"r": 44
+},
+{
+"id": "60",
+"src": "60",
+"t": "The Scarlet Pimpernel",
+"a": "Orczy, Emmuska Orczy, Baroness",
+"l": "en",
+"y": "2006",
+"c": [
+"مغامرات",
+"تاريخ"
+],
+"r": 45
+},
+{
+"id": "1400",
+"src": "1400",
+"t": "Great Expectations",
+"a": "Dickens, Charles",
+"l": "en",
+"y": "1998",
+"c": [
+"رواية"
+],
+"r": 46
+},
+{
+"id": "18857",
+"src": "18857",
+"t": "A Journey to the Centre of the Earth",
+"a": "Verne, Jules",
+"l": "en",
+"y": "2006",
+"c": [
+"خيال علمي",
+"مغامرات",
+"رحلات"
+],
+"r": 48
+},
+{
+"id": "139",
+"src": "139",
+"t": "The Lost World",
+"a": "Doyle, Arthur Conan",
+"l": "en",
+"y": "1994",
+"c": [
+"رواية"
+],
+"r": 49
+},
+{
+"id": "2554",
+"src": "2554",
+"t": "Crime and Punishment",
+"a": "Dostoyevsky, Fyodor",
+"l": "en",
+"y": "2006",
+"c": [
+"بوليسية"
+],
+"r": 52
+},
+{
+"id": "128",
+"src": "128",
+"t": "The Arabian Nights Entertainments",
+"a": "Lang, Andrew",
+"l": "en",
+"y": "1994",
+"c": [
+"أطفال"
+],
+"r": 53
+},
+{
+"id": "2413",
+"src": "2413",
+"t": "Madame Bovary",
+"a": "Flaubert, Gustave",
+"l": "en",
+"y": "2006",
+"c": [
+"رواية"
+],
+"r": 54
+},
+{
+"id": "4517",
+"src": "4517",
+"t": "Ethan Frome",
+"a": "Wharton, Edith",
+"l": "en",
+"y": "2003",
+"c": [
+"رواية"
+],
+"r": 55
+},
+{
+"id": "541",
+"src": "541",
+"t": "The Age of Innocence",
+"a": "Wharton, Edith",
+"l": "en",
+"y": "1996",
+"c": [
+"رومانسية"
+],
+"r": 56
+},
+{
+"id": "708",
+"src": "708",
+"t": "The Princess and the Goblin",
+"a": "MacDonald, George",
+"l": "en",
+"y": "1996",
+"c": [
+"أطفال"
+],
+"r": 57
+},
+{
+"id": "64317",
+"src": "64317",
+"t": "The Great Gatsby",
+"a": "Fitzgerald, F. Scott (Francis Scott)",
+"l": "en",
+"y": "2021",
+"c": [
+"رواية"
+],
+"r": 58
+},
+{
+"id": "1232",
+"src": "1232",
+"t": "The Prince",
+"a": "Machiavelli, Niccolò",
+"l": "en",
+"y": "2006",
+"c": [
+"فلسفة",
+"اجتماع"
+],
+"r": 59
+},
+{
+"id": "284",
+"src": "284",
+"t": "The House of Mirth",
+"a": "Wharton, Edith",
+"l": "en",
+"y": "1995",
+"c": [
+"رواية"
+],
+"r": 60
+},
+{
+"id": "4276",
+"src": "4276",
+"t": "North and South",
+"a": "Gaskell, Elizabeth Cleghorn",
+"l": "en",
+"y": "2003",
+"c": [
+"أطفال"
+],
+"r": 61
+},
+{
+"id": "35",
+"src": "35",
+"t": "The Time Machine",
+"a": "Wells, H. G. (Herbert George)",
+"l": "en",
+"y": "2004",
+"c": [
+"خيال علمي",
+"رحلات"
+],
+"r": 62
+},
+{
+"id": "778",
+"src": "778",
+"t": "Five Children and It",
+"a": "Nesbit, E. (Edith)",
+"l": "en",
+"y": "1997",
+"c": [
+"تاريخ"
+],
+"r": 63
+},
+{
+"id": "120",
+"src": "120",
+"t": "Treasure Island",
+"a": "Stevenson, Robert Louis",
+"l": "en",
+"y": "2006",
+"c": [
+"مغامرات"
+],
+"r": 65
+},
+{
+"id": "7164",
+"src": "7164",
+"t": "Gitanjali",
+"a": "Tagore, Rabindranath",
+"l": "en",
+"y": "2004",
+"c": [
+"شعر"
+],
+"r": 66
+},
+{
+"id": "74",
+"src": "74",
+"t": "The Adventures of Tom Sawyer",
+"a": "Twain, Mark",
+"l": "en",
+"y": "2004",
+"c": [
+"أطفال",
+"مغامرات"
+],
+"r": 70
+},
+{
+"id": "5200",
+"src": "5200",
+"t": "Metamorphosis",
+"a": "Kafka, Franz",
+"l": "en",
+"y": "2005",
+"c": [
+"رواية"
+],
+"r": 71
+},
+{
+"id": "1450",
+"src": "1450",
+"t": "Pollyanna",
+"a": "Porter, Eleanor H. (Eleanor Hodgman)",
+"l": "en",
+"y": "1998",
+"c": [
+"أطفال",
+"تاريخ"
+],
+"r": 73
+},
+{
+"id": "2226",
+"src": "2226",
+"t": "Kim",
+"a": "Kipling, Rudyard",
+"l": "en",
+"y": "2000",
+"c": [
+"مغامرات"
+],
+"r": 74
+},
+{
+"id": "157",
+"src": "157",
+"t": "Daddy-Long-Legs",
+"a": "Webster, Jean",
+"l": "en",
+"y": "1994",
+"c": [
+"رومانسية"
+],
+"r": 75
+},
+{
+"id": "1448",
+"src": "1448",
+"t": "Heidi",
+"a": "Spyri, Johanna",
+"l": "en",
+"y": "1998",
+"c": [
+"تاريخ"
+],
+"r": 77
+},
+{
+"id": "768",
+"src": "768",
+"t": "Wuthering Heights",
+"a": "Brontë, Emily",
+"l": "en",
+"y": "1996",
+"c": [
+"رومانسية"
+],
+"r": 78
+},
+{
+"id": "7166",
+"src": "7166",
+"t": "The Home and the World",
+"a": "Tagore, Rabindranath",
+"l": "en",
+"y": "2004",
+"c": [
+"تاريخ"
+],
+"r": 80
+},
+{
+"id": "1441",
+"src": "1441",
+"t": "The Story of an African Farm",
+"a": "Schreiner, Olive",
+"l": "en",
+"y": "1998",
+"c": [
+"تاريخ"
+],
+"r": 81
+},
+{
+"id": "67979",
+"src": "67979",
+"t": "The Blue Castle",
+"a": "Montgomery, L. M. (Lucy Maud)",
+"l": "en",
+"y": "2022",
+"c": [
+"رومانسية",
+"تاريخ"
+],
+"r": 83
+},
+{
+"id": "16389",
+"src": "16389",
+"t": "The Enchanted April",
+"a": "Von Arnim, Elizabeth",
+"l": "en",
+"y": "2005",
+"c": [
+"رومانسية"
+],
+"r": 84
+},
+{
+"id": "4300",
+"src": "4300",
+"t": "Ulysses",
+"a": "Joyce, James",
+"l": "en",
+"y": "2003",
+"c": [
+"رواية"
+],
+"r": 86
+},
+{
+"id": "6593",
+"src": "6593",
+"t": "History of Tom Jones, a Foundling",
+"a": "Fielding, Henry",
+"l": "en",
+"y": "2004",
+"c": [
+"رواية"
+],
+"r": 87
+},
+{
+"id": "394",
+"src": "394",
+"t": "Cranford",
+"a": "Gaskell, Elizabeth Cleghorn",
+"l": "en",
+"y": "1996",
+"c": [
+"رواية"
+],
+"r": 89
+},
+{
+"id": "158",
+"src": "158",
+"t": "Emma",
+"a": "Austen, Jane",
+"l": "en",
+"y": "1994",
+"c": [
+"رومانسية"
+],
+"r": 90
+},
+{
+"id": "514",
+"src": "514",
+"t": "Little Women",
+"a": "Alcott, Louisa May",
+"l": "en",
+"y": "1996",
+"c": [
+"رواية"
+],
+"r": 91
+},
+{
+"id": "1952",
+"src": "1952",
+"t": "The Yellow Wallpaper",
+"a": "Gilman, Charlotte Perkins",
+"l": "en",
+"y": "1999",
+"c": [
+"رواية"
+],
+"r": 95
+},
+{
+"id": "1259",
+"src": "1259",
+"t": "Twenty years after",
+"a": "Dumas, Alexandre",
+"l": "en",
+"y": "1998",
+"c": [
+"تاريخ"
+],
+"r": 96
+},
+{
+"id": "2160",
+"src": "2160",
+"t": "The Expedition of Humphry Clinker",
+"a": "Smollett, T. (Tobias)",
+"l": "en",
+"y": "2000",
+"c": [
+"رحلات"
+],
+"r": 97
+},
+{
+"id": "2591",
+"src": "2591",
+"t": "Grimms' Fairy Tales",
+"a": "Grimm, Jacob",
+"l": "en",
+"y": "2001",
+"c": [
+"أطفال"
+],
+"r": 98
+},
+{
+"id": "4085",
+"src": "4085",
+"t": "The Adventures of Roderick Random",
+"a": "Smollett, T. (Tobias)",
+"l": "en",
+"y": "2003",
+"c": [
+"مغامرات"
+],
+"r": 99
+},
+{
+"id": "ألف_ليلة_وليلة_الجزء_الأول",
+"src": "ألف ليلة وليلة/الجزء الأول",
+"t": "ألف ليلة وليلة - الجزء الأول",
+"a": "مجهول",
+"l": "ar",
+"y": "",
+"c": [
+"حكايات"
+],
+"r": 268
+},
+{
+"id": "ألف_ليلة_وليلة_الجزء_الثالث",
+"src": "ألف ليلة وليلة/الجزء الثالث",
+"t": "ألف ليلة وليلة - الجزء الثالث",
+"a": "مجهول",
+"l": "ar",
+"y": "",
+"c": [
+"حكايات"
+],
+"r": 269
+},
+{
+"id": "ألف_ليلة_وليلة_الجزء_الثاني",
+"src": "ألف ليلة وليلة/الجزء الثاني",
+"t": "ألف ليلة وليلة - الجزء الثاني",
+"a": "مجهول",
+"l": "ar",
+"y": "",
+"c": [
+"حكايات"
+],
+"r": 270
+},
+{
+"id": "ألف_ليلة_وليلة_الجزء_الرابع",
+"src": "ألف ليلة وليلة/الجزء الرابع",
+"t": "ألف ليلة وليلة - الجزء الرابع",
+"a": "مجهول",
+"l": "ar",
+"y": "",
+"c": [
+"حكايات"
+],
+"r": 271
+},
+{
+"id": "البخلاء",
+"src": "البخلاء",
+"t": "البخلاء",
+"a": "الجاحظ",
+"l": "ar",
+"y": "",
+"c": [
+"أدب"
+],
+"r": 272
+},
+{
+"id": "البيان_والتبيين",
+"src": "البيان والتبيين",
+"t": "البيان والتبيين",
+"a": "الجاحظ",
+"l": "ar",
+"y": "",
+"c": [
+"أدب"
+],
+"r": 273
+},
+{
+"id": "مقامات_الحريري_المقامة_الإسكندرية",
+"src": "مقامات الحريري/المقامة الإسكندرية",
+"t": "المقامة الإسكندرية",
+"a": "الحريري",
+"l": "ar",
+"y": "",
+"c": [
+"مقامات"
+],
+"r": 274
+},
+{
+"id": "مقامات_الحريري_المقامة_البغدادية",
+"src": "مقامات الحريري/المقامة البغدادية",
+"t": "المقامة البغدادية",
+"a": "الحريري",
+"l": "ar",
+"y": "",
+"c": [
+"مقامات"
+],
+"r": 275
+},
+{
+"id": "حي_بن_يقظان",
+"src": "حي بن يقظان",
+"t": "حي بن يقظان",
+"a": "ابن طفيل",
+"l": "ar",
+"y": "",
+"c": [
+"فلسفة"
+],
+"r": 276
+},
+{
+"id": "رسالة_الغفران_الجزء_الأول",
+"src": "رسالة الغفران/الجزء الأول",
+"t": "رسالة الغفران - الجزء الأول",
+"a": "أبو العلاء المعري",
+"l": "ar",
+"y": "",
+"c": [
+"رسائل"
+],
+"r": 277
+},
+{
+"id": "رسالة_الغفران_الجزء_الثاني",
+"src": "رسالة الغفران/الجزء الثاني",
+"t": "رسالة الغفران - الجزء الثاني",
+"a": "أبو العلاء المعري",
+"l": "ar",
+"y": "",
+"c": [
+"رسائل"
+],
+"r": 278
+},
+{
+"id": "19337",
+"src": "19337",
+"t": "A Christmas Carol",
+"a": "Dickens, Charles",
+"l": "en",
+"y": "2006",
+"c": [
+"رعب",
+"أطفال"
+],
+"r": 279
+},
+{
+"id": "7242",
+"src": "7242",
+"t": "A Connecticut Yankee in King Arthur's Court, Part 1.",
+"a": "Twain, Mark",
+"l": "en",
+"y": "2004",
+"c": [
+"رومانسية",
+"رحلات"
+],
+"r": 280
+},
+{
+"id": "37332",
+"src": "37332",
+"t": "A Little Princess",
+"a": "Burnett, Frances Hodgson",
+"l": "en",
+"y": "2011",
+"c": [
+"أطفال"
+],
+"r": 281
+},
+{
+"id": "4217",
+"src": "4217",
+"t": "A Portrait of the Artist as a Young Man",
+"a": "Joyce, James",
+"l": "en",
+"y": "2003",
+"c": [
+"رواية"
+],
+"r": 282
+},
+{
+"id": "8744",
+"src": "8744",
+"t": "A Sportsman's Sketches, Volume 2",
+"a": "Turgenev, Ivan Sergeevich",
+"l": "en",
+"y": "2005",
+"c": [
+"اجتماع"
+],
+"r": 283
+},
+{
+"id": "244",
+"src": "244",
+"t": "A Study in Scarlet",
+"a": "Doyle, Arthur Conan",
+"l": "en",
+"y": "1995",
+"c": [
+"بوليسية"
+],
+"r": 284
+},
+{
+"id": "7107",
+"src": "7107",
+"t": "Adventures of Huckleberry Finn, Chapters 36 to the Last",
+"a": "Twain, Mark",
+"l": "en",
+"y": "2004",
+"c": [
+"أطفال",
+"مغامرات"
+],
+"r": 285
+},
+{
+"id": "928",
+"src": "928",
+"t": "Alice's Adventures in Wonderland",
+"a": "Carroll, Lewis",
+"l": "en",
+"y": "1997",
+"c": [
+"أطفال"
+],
+"r": 286
+},
+{
+"id": "1597",
+"src": "1597",
+"t": "Andersen's Fairy Tales",
+"a": "Andersen, H. C. (Hans Christian)",
+"l": "en",
+"y": "1999",
+"c": [
+"أطفال"
+],
+"r": 287
+},
+{
+"id": "2154",
+"src": "2154",
+"t": "Around the World in Eighty Days. Junior Deluxe Edition",
+"a": "Verne, Jules",
+"l": "en",
+"y": "2000",
+"c": [
+"مغامرات",
+"رحلات"
+],
+"r": 288
+},
+{
+"id": "2432",
+"src": "2432",
+"t": "Barchester Towers",
+"a": "Trollope, Anthony",
+"l": "en",
+"y": "2000",
+"c": [
+"رواية"
+],
+"r": 289
+},
+{
+"id": "1023",
+"src": "1023",
+"t": "Bleak House",
+"a": "Dickens, Charles",
+"l": "en",
+"y": "1997",
+"c": [
+"أطفال"
+],
+"r": 290
+},
+{
+"id": "29964",
+"src": "29964",
+"t": "Clarissa",
+"a": "Richardson, Samuel",
+"l": "en",
+"y": "2009",
+"c": [
+"بوليسية"
+],
+"r": 291
+},
+{
+"id": "147",
+"src": "147",
+"t": "Common Sense",
+"a": "Paine, Thomas",
+"l": "en",
+"y": "1994",
+"c": [
+"اجتماع"
+],
+"r": 292
+},
+{
+"id": "208",
+"src": "208",
+"t": "Daisy Miller",
+"a": "James, Henry",
+"l": "en",
+"y": "2008",
+"c": [
+"رواية"
+],
+"r": 293
+},
+{
+"id": "766",
+"src": "766",
+"t": "David Copperfield",
+"a": "Dickens, Charles",
+"l": "en",
+"y": "1996",
+"c": [
+"رواية"
+],
+"r": 294
+},
+{
+"id": "1081",
+"src": "1081",
+"t": "Dead Souls",
+"a": "Gogol, Nikolai Vasilevich",
+"l": "en",
+"y": "1997",
+"c": [
+"اجتماع"
+],
+"r": 295
+},
+{
+"id": "2814",
+"src": "2814",
+"t": "Dubliners",
+"a": "Joyce, James",
+"l": "en",
+"y": "2001",
+"c": [
+"قصص قصيرة"
+],
+"r": 296
+},
+{
+"id": "6053",
+"src": "6053",
+"t": "Evelina, Or, the History of a Young Lady's Entrance into the World",
+"a": "Burney, Fanny",
+"l": "en",
+"y": "2004",
+"c": [
+"رومانسية"
+],
+"r": 297
+},
+{
+"id": "1237",
+"src": "1237",
+"t": "Father Goriot",
+"a": "Balzac, Honoré de",
+"l": "en",
+"y": "2004",
+"c": [
+"تاريخ"
+],
+"r": 298
+},
+{
+"id": "47935",
+"src": "47935",
+"t": "Fathers and Sons",
+"a": "Turgenev, Ivan Sergeevich",
+"l": "en",
+"y": "2015",
+"c": [
+"تاريخ",
+"فلسفة",
+"اجتماع"
+],
+"r": 299
+},
+{
+"id": "14460",
+"src": "14460",
+"t": "Faust: a Tragedy [part 1], Translated from the German of Goethe",
+"a": "Goethe, Johann Wolfgang von",
+"l": "en",
+"y": "2004",
+"c": [
+"شعر",
+"مسرح"
+],
+"r": 300
+},
+{
+"id": "56528",
+"src": "56528",
+"t": "Germinal",
+"a": "Zola, Émile",
+"l": "en",
+"y": "2018",
+"c": [
+"اجتماع"
+],
+"r": 301
+},
+{
+"id": "65473",
+"src": "65473",
+"t": "Gulliver's Travels",
+"a": "Swift, Jonathan",
+"l": "en",
+"y": "2021",
+"c": [
+"رحلات"
+],
+"r": 302
+},
+{
+"id": "786",
+"src": "786",
+"t": "Hard Times",
+"a": "Dickens, Charles",
+"l": "en",
+"y": "1997",
+"c": [
+"اجتماع"
+],
+"r": 303
+},
+{
+"id": "219",
+"src": "219",
+"t": "Heart of Darkness",
+"a": "Conrad, Joseph",
+"l": "en",
+"y": "2006",
+"c": [
+"رواية"
+],
+"r": 304
+},
+{
+"id": "82",
+"src": "82",
+"t": "Ivanhoe: A Romance",
+"a": "Scott, Walter",
+"l": "en",
+"y": "2008",
+"c": [
+"رومانسية",
+"تاريخ"
+],
+"r": 305
+},
+{
+"id": "79159",
+"src": "79159",
+"t": "Jane Eyre",
+"a": "Brougham, John",
+"l": "en",
+"y": "2026",
+"c": [
+"مسرح",
+"اجتماع"
+],
+"r": 306
+},
+{
+"id": "421",
+"src": "421",
+"t": "Kidnapped",
+"a": "Stevenson, Robert Louis",
+"l": "en",
+"y": "2006",
+"c": [
+"مغامرات",
+"تاريخ"
+],
+"r": 307
+},
+{
+"id": "48731",
+"src": "48731",
+"t": "Les Misérables, v. 1/5",
+"a": "Hugo, Victor",
+"l": "en",
+"y": "2015",
+"c": [
+"تاريخ"
+],
+"r": 308
+},
+{
+"id": "5658",
+"src": "5658",
+"t": "Lord Jim",
+"a": "Conrad, Joseph",
+"l": "en",
+"y": "2006",
+"c": [
+"رواية"
+],
+"r": 309
+},
+{
+"id": "141",
+"src": "141",
+"t": "Mansfield Park",
+"a": "Austen, Jane",
+"l": "en",
+"y": "1994",
+"c": [
+"رومانسية",
+"أطفال"
+],
+"r": 310
+},
+{
+"id": "2153",
+"src": "2153",
+"t": "Mary Barton",
+"a": "Gaskell, Elizabeth Cleghorn",
+"l": "en",
+"y": "2000",
+"c": [
+"رومانسية",
+"اجتماع"
+],
+"r": 311
+},
+{
+"id": "2489",
+"src": "2489",
+"t": "Moby Dick",
+"a": "Melville, Herman",
+"l": "en",
+"y": "2001",
+"c": [
+"مغامرات"
+],
+"r": 312
+},
+{
+"id": "242",
+"src": "242",
+"t": "My Ántonia",
+"a": "Cather, Willa",
+"l": "en",
+"y": "2008",
+"c": [
+"رواية"
+],
+"r": 313
+},
+{
+"id": "967",
+"src": "967",
+"t": "Nicholas Nickleby",
+"a": "Dickens, Charles",
+"l": "en",
+"y": "2006",
+"c": [
+"اجتماع"
+],
+"r": 314
+},
+{
+"id": "121",
+"src": "121",
+"t": "Northanger Abbey",
+"a": "Austen, Jane",
+"l": "en",
+"y": "1994",
+"c": [
+"رعب",
+"رومانسية",
+"اجتماع"
+],
+"r": 315
+},
+{
+"id": "47529",
+"src": "47529",
+"t": "Oliver Twist, Vol. 1 (of 3)",
+"a": "Dickens, Charles",
+"l": "en",
+"y": "2014",
+"c": [
+"رواية"
+],
+"r": 316
+},
+{
+"id": "6124",
+"src": "6124",
+"t": "Pamela, or Virtue Rewarded",
+"a": "Richardson, Samuel",
+"l": "en",
+"y": "2004",
+"c": [
+"رواية"
+],
+"r": 317
+},
+{
+"id": "105",
+"src": "105",
+"t": "Persuasion",
+"a": "Austen, Jane",
+"l": "en",
+"y": "1994",
+"c": [
+"رومانسية",
+"اجتماع"
+],
+"r": 318
+},
+{
+"id": "16",
+"src": "16",
+"t": "Peter Pan",
+"a": "Barrie, J. M. (James Matthew)",
+"l": "en",
+"y": "2008",
+"c": [
+"مغامرات"
+],
+"r": 319
+},
+{
+"id": "1938",
+"src": "1938",
+"t": "Resurrection",
+"a": "Tolstoy, Leo, graf",
+"l": "en",
+"y": "1999",
+"c": [
+"رواية"
+],
+"r": 320
+},
+{
+"id": "70841",
+"src": "70841",
+"t": "Robinson Crusoe",
+"a": "Defoe, Daniel?-1731",
+"l": "en",
+"y": "2023",
+"c": [
+"مغامرات"
+],
+"r": 321
+},
+{
+"id": "161",
+"src": "161",
+"t": "Sense and Sensibility",
+"a": "Austen, Jane",
+"l": "en",
+"y": "1994",
+"c": [
+"رومانسية",
+"اجتماع"
+],
+"r": 322
+},
+{
+"id": "550",
+"src": "550",
+"t": "Silas Marner",
+"a": "Eliot, George",
+"l": "en",
+"y": "1996",
+"c": [
+"أطفال"
+],
+"r": 323
+},
+{
+"id": "233",
+"src": "233",
+"t": "Sister Carrie",
+"a": "Dreiser, Theodore",
+"l": "en",
+"y": "1995",
+"c": [
+"رواية"
+],
+"r": 324
+},
+{
+"id": "1197",
+"src": "1197",
+"t": "Taras Bulba, and Other Tales",
+"a": "Gogol, Nikolai Vasilevich",
+"l": "en",
+"y": "1998",
+"c": [
+"قصص قصيرة"
+],
+"r": 325
+},
+{
+"id": "228",
+"src": "228",
+"t": "The Aeneid",
+"a": "Virgil, 71 BCE-20 BCE",
+"l": "en",
+"y": "1995",
+"c": [
+"شعر"
+],
+"r": 326
+},
+{
+"id": "160",
+"src": "160",
+"t": "The Awakening, and Selected Short Stories",
+"a": "Chopin, Kate",
+"l": "en",
+"y": "2006",
+"c": [
+"اجتماع"
+],
+"r": 327
+},
+{
+"id": "9830",
+"src": "9830",
+"t": "The Beautiful and Damned",
+"a": "Fitzgerald, F. Scott (Francis Scott)",
+"l": "en",
+"y": "2006",
+"c": [
+"رواية"
+],
+"r": 328
+},
+{
+"id": "35155",
+"src": "35155",
+"t": "The Betrothed",
+"a": "Manzoni, Alessandro",
+"l": "en",
+"y": "2011",
+"c": [
+"تاريخ"
+],
+"r": 329
+},
+{
+"id": "23661",
+"src": "23661",
+"t": "The Book of Dragons",
+"a": "Nesbit, E. (Edith)",
+"l": "en",
+"y": "2007",
+"c": [
+"أطفال",
+"قصص قصيرة"
+],
+"r": 330
+},
+{
+"id": "696",
+"src": "696",
+"t": "The Castle of Otranto",
+"a": "Walpole, Horace",
+"l": "en",
+"y": "1996",
+"c": [
+"رعب"
+],
+"r": 331
+},
+{
+"id": "13102",
+"src": "13102",
+"t": "The Decameron, Volume II",
+"a": "Boccaccio, Giovanni",
+"l": "en",
+"y": "2004",
+"c": [
+"تاريخ"
+],
+"r": 332
+},
+{
+"id": "1995",
+"src": "1995",
+"t": "The Divine Comedy, Volume 1, Hell",
+"a": "Dante Alighieri",
+"l": "en",
+"y": "1999",
+"c": [
+"شعر"
+],
+"r": 333
+},
+{
+"id": "2511",
+"src": "2511",
+"t": "The History of Henry Esmond, Esq., a Colonel in the Service of Her Majesty Queen Anne",
+"a": "Thackeray, William Makepeace",
+"l": "en",
+"y": "2006",
+"c": [
+"تاريخ"
+],
+"r": 334
+},
+{
+"id": "2852",
+"src": "2852",
+"t": "The Hound of the Baskervilles",
+"a": "Doyle, Arthur Conan",
+"l": "en",
+"y": "2001",
+"c": [
+"بوليسية"
+],
+"r": 335
+},
+{
+"id": "77",
+"src": "77",
+"t": "The House of the Seven Gables",
+"a": "Hawthorne, Nathaniel",
+"l": "en",
+"y": "1993",
+"c": [
+"تاريخ"
+],
+"r": 336
+},
+{
+"id": "2638",
+"src": "2638",
+"t": "The Idiot",
+"a": "Dostoyevsky, Fyodor",
+"l": "en",
+"y": "2001",
+"c": [
+"تاريخ"
+],
+"r": 337
+},
+{
+"id": "2199",
+"src": "2199",
+"t": "The Iliad",
+"a": "Homer, 751? BCE-651? BCE",
+"l": "en",
+"y": "2000",
+"c": [
+"شعر"
+],
+"r": 338
+},
+{
+"id": "844",
+"src": "844",
+"t": "The Importance of Being Earnest",
+"a": "Wilde, Oscar",
+"l": "en",
+"y": "1997",
+"c": [
+"مسرح"
+],
+"r": 339
+},
+{
+"id": "689",
+"src": "689",
+"t": "The Kreutzer Sonata and Other Stories",
+"a": "Tolstoy, Leo, graf",
+"l": "en",
+"y": "2006",
+"c": [
+"قصص قصيرة",
+"اجتماع"
+],
+"r": 340
+},
+{
+"id": "940",
+"src": "940",
+"t": "The Last of the Mohicans",
+"a": "Cooper, James Fenimore",
+"l": "en",
+"y": "2006",
+"c": [
+"مغامرات",
+"تاريخ"
+],
+"r": 341
+},
+{
+"id": "1720",
+"src": "1720",
+"t": "The Man Who Knew Too Much",
+"a": "Chesterton, G. K. (Gilbert Keith)",
+"l": "en",
+"y": "1999",
+"c": [
+"بوليسية"
+],
+"r": 342
+},
+{
+"id": "8147",
+"src": "8147",
+"t": "The Man Who Would Be King",
+"a": "Kipling, Rudyard",
+"l": "en",
+"y": "2005",
+"c": [
+"اجتماع"
+],
+"r": 343
+},
+{
+"id": "6688",
+"src": "6688",
+"t": "The Mill on the Floss",
+"a": "Eliot, George",
+"l": "en",
+"y": "2004",
+"c": [
+"رومانسية"
+],
+"r": 344
+},
+{
+"id": "601",
+"src": "601",
+"t": "The Monk",
+"a": "Lewis, M. G. (Matthew Gregory)",
+"l": "en",
+"y": "1996",
+"c": [
+"رعب"
+],
+"r": 345
+},
+{
+"id": "33800",
+"src": "33800",
+"t": "The Mysteries of Paris, illustrated with etchings, Vol. 1",
+"a": "Sue, Eugène",
+"l": "en",
+"y": "2010",
+"c": [
+"رواية"
+],
+"r": 346
+},
+{
+"id": "3268",
+"src": "3268",
+"t": "The Mysteries of Udolpho",
+"a": "Radcliffe, Ann Ward",
+"l": "en",
+"y": "2002",
+"c": [
+"رعب"
+],
+"r": 347
+},
+{
+"id": "38468",
+"src": "38468",
+"t": "The Nibelungenlied",
+"a": "Lettsom, William Nanson",
+"l": "en",
+"y": "2012",
+"c": [
+"شعر"
+],
+"r": 348
+},
+{
+"id": "1728",
+"src": "1728",
+"t": "The Odyssey of Homer",
+"a": "Homer, 751? BCE-651? BCE",
+"l": "en",
+"y": "1999",
+"c": [
+"شعر"
+],
+"r": 349
+},
+{
+"id": "580",
+"src": "580",
+"t": "The Pickwick Papers",
+"a": "Dickens, Charles",
+"l": "en",
+"y": "1996",
+"c": [
+"رواية"
+],
+"r": 350
+},
+{
+"id": "2833",
+"src": "2833",
+"t": "The Portrait of a Lady",
+"a": "James, Henry",
+"l": "en",
+"y": "2001",
+"c": [
+"رومانسية"
+],
+"r": 351
+},
+{
+"id": "1874",
+"src": "1874",
+"t": "The Railway Children",
+"a": "Nesbit, E. (Edith)",
+"l": "en",
+"y": "1999",
+"c": [
+"رواية"
+],
+"r": 352
+},
+{
+"id": "73",
+"src": "73",
+"t": "The Red Badge of Courage",
+"a": "Crane, Stephen",
+"l": "en",
+"y": "1993",
+"c": [
+"تاريخ"
+],
+"r": 353
+},
+{
+"id": "44747",
+"src": "44747",
+"t": "The Red and the Black",
+"a": "Stendhal",
+"l": "en",
+"y": "2014",
+"c": [
+"رواية"
+],
+"r": 354
+},
+{
+"id": "55201",
+"src": "55201",
+"t": "The Republic of Plato",
+"a": "Plato, 428? BCE-348? BCE",
+"l": "en",
+"y": "2017",
+"c": [
+"اجتماع"
+],
+"r": 355
+},
+{
+"id": "33",
+"src": "33",
+"t": "The Scarlet Letter",
+"a": "Hawthorne, Nathaniel",
+"l": "en",
+"y": "1992",
+"c": [
+"أطفال",
+"تاريخ"
+],
+"r": 356
+},
+{
+"id": "1074",
+"src": "1074",
+"t": "The Sea-Wolf",
+"a": "London, Jack",
+"l": "en",
+"y": "1997",
+"c": [
+"مغامرات"
+],
+"r": 357
+},
+{
+"id": "974",
+"src": "974",
+"t": "The Secret Agent",
+"a": "Conrad, Joseph",
+"l": "en",
+"y": "1997",
+"c": [
+"اجتماع"
+],
+"r": 358
+},
+{
+"id": "113",
+"src": "113",
+"t": "The Secret Garden",
+"a": "Burnett, Frances Hodgson",
+"l": "en",
+"y": "1994",
+"c": [
+"أطفال"
+],
+"r": 359
+},
+{
+"id": "2097",
+"src": "2097",
+"t": "The Sign of the Four",
+"a": "Doyle, Arthur Conan",
+"l": "en",
+"y": "2000",
+"c": [
+"بوليسية"
+],
+"r": 360
+},
+{
+"id": "2527",
+"src": "2527",
+"t": "The Sorrows of Young Werther",
+"a": "Goethe, Johann Wolfgang von",
+"l": "en",
+"y": "2001",
+"c": [
+"اجتماع"
+],
+"r": 361
+},
+{
+"id": "408",
+"src": "408",
+"t": "The Souls of Black Folk",
+"a": "Du Bois, W. E. B. (William Edward Burghardt)",
+"l": "en",
+"y": "1996",
+"c": [
+"رواية"
+],
+"r": 362
+},
+{
+"id": "969",
+"src": "969",
+"t": "The Tenant of Wildfell Hall",
+"a": "Brontë, Anne",
+"l": "en",
+"y": "1997",
+"c": [
+"اجتماع"
+],
+"r": 363
+},
+{
+"id": "7849",
+"src": "7849",
+"t": "The Trial",
+"a": "Kafka, Franz",
+"l": "en",
+"y": "2005",
+"c": [
+"رواية"
+],
+"r": 364
+},
+{
+"id": "209",
+"src": "209",
+"t": "The Turn of the Screw",
+"a": "James, Henry",
+"l": "en",
+"y": "1995",
+"c": [
+"رعب",
+"أطفال"
+],
+"r": 365
+},
+{
+"id": "1018",
+"src": "1018",
+"t": "The Water-Babies",
+"a": "Kingsley, Charles",
+"l": "en",
+"y": "1997",
+"c": [
+"أطفال"
+],
+"r": 366
+},
+{
+"id": "5231",
+"src": "5231",
+"t": "The Way We Live Now",
+"a": "Trollope, Anthony",
+"l": "en",
+"y": "2004",
+"c": [
+"بوليسية"
+],
+"r": 367
+},
+{
+"id": "289",
+"src": "289",
+"t": "The Wind in the Willows",
+"a": "Grahame, Kenneth",
+"l": "en",
+"y": "1995",
+"c": [
+"رواية"
+],
+"r": 368
+},
+{
+"id": "3743",
+"src": "3743",
+"t": "The Writings of Thomas Paine",
+"a": "Paine, Thomas",
+"l": "en",
+"y": "2003",
+"c": [
+"فلسفة",
+"دين",
+"اجتماع"
+],
+"r": 369
+},
+{
+"id": "965",
+"src": "965",
+"t": "The black tulip",
+"a": "Dumas, Alexandre",
+"l": "en",
+"y": "1997",
+"c": [
+"تاريخ"
+],
+"r": 370
+},
+{
+"id": "215",
+"src": "215",
+"t": "The call of the wild",
+"a": "London, Jack",
+"l": "en",
+"y": "2008",
+"c": [
+"مغامرات"
+],
+"r": 371
+},
+{
+"id": "1079",
+"src": "1079",
+"t": "The life and opinions of Tristram Shandy, gentleman",
+"a": "Sterne, Laurence",
+"l": "en",
+"y": "1997",
+"c": [
+"رواية"
+],
+"r": 372
+},
+{
+"id": "42",
+"src": "42",
+"t": "The strange case of Dr. Jekyll and Mr. Hyde",
+"a": "Stevenson, Robert Louis",
+"l": "en",
+"y": "1992",
+"c": [
+"خيال علمي",
+"رعب"
+],
+"r": 373
+},
+{
+"id": "12",
+"src": "12",
+"t": "Through the Looking-Glass",
+"a": "Carroll, Lewis",
+"l": "en",
+"y": "2008",
+"c": [
+"أطفال"
+],
+"r": 374
+},
+{
+"id": "2488",
+"src": "2488",
+"t": "Twenty Thousand Leagues Under the Seas",
+"a": "Verne, Jules",
+"l": "en",
+"y": "2001",
+"c": [
+"خيال علمي",
+"مغامرات"
+],
+"r": 375
+},
+{
+"id": "14851",
+"src": "14851",
+"t": "Uncle Silas",
+"a": "Le Fanu, Joseph Sheridan",
+"l": "en",
+"y": "2005",
+"c": [
+"رعب"
+],
+"r": 376
+},
+{
+"id": "2376",
+"src": "2376",
+"t": "Up from Slavery",
+"a": "Washington, Booker T.",
+"l": "en",
+"y": "2000",
+"c": [
+"سيرة"
+],
+"r": 377
+},
+{
+"id": "599",
+"src": "599",
+"t": "Vanity Fair",
+"a": "Thackeray, William Makepeace",
+"l": "en",
+"y": "1996",
+"c": [
+"رواية"
+],
+"r": 378
+},
+{
+"id": "9182",
+"src": "9182",
+"t": "Villette",
+"a": "Brontë, Charlotte",
+"l": "en",
+"y": "2005",
+"c": [
+"رومانسية"
+],
+"r": 379
+},
+{
+"id": "910",
+"src": "910",
+"t": "White Fang",
+"a": "London, Jack",
+"l": "en",
+"y": "1997",
+"c": [
+"مغامرات"
+],
+"r": 380
+},
+{
+"id": "4274",
+"src": "4274",
+"t": "Wives and Daughters",
+"a": "Gaskell, Elizabeth Cleghorn",
+"l": "en",
+"y": "2003",
+"c": [
+"رومانسية",
+"أطفال"
+],
+"r": 381
+}
+]
+}
